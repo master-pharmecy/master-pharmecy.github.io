@@ -1654,9 +1654,6 @@
 
       if (!navigator.onLine) return;
       try {
-        if (!auth.currentUser) {
-          await signInAnonymously(auth);
-        }
         const fp = await computeDeviceFootprint();
         const fpSnap = await get(ref(db, `chamber2/locks/${TODAY}/devices/${fp}`));
         if (fpSnap.exists()) {
@@ -1803,9 +1800,6 @@
       }
 
       try {
-        if (!auth.currentUser) {
-          await signInAnonymously(auth);
-        }
         const snap = await get(ref(db, `chamber2/ticketLookup/${TODAY}/${phone}`));
         if (!snap.exists()) {
           errBox.textContent = TEXT[lang].notFoundErr;
