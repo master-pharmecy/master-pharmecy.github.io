@@ -173,6 +173,16 @@
       background: var(--danger-bg);
     }
 
+    .btn-bell {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .btn-bell:hover:not(:disabled) {
+      background: #fde68a;
+    }
+
     .banner-wrap {
       width: 100%;
       border-radius: var(--radius);
@@ -253,6 +263,20 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 16px;
+    }
+
+    @keyframes buzzPulse {
+      0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      20% { transform: translateX(-6px); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.25); }
+      40% { transform: translateX(6px); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .buzzing {
+      animation: buzzPulse 0.65s ease 4;
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
     }
 
     .panel-head {
@@ -685,6 +709,8 @@
           <span class="badge b-calling" id="serialPanelBadge">--</span>
         </div>
 
+        <div id="serialBuzzBanner" class="msg-box msg-err" data-i18n="buzzAlertMsg">🔔 ডাক্তার বেল বাজিয়েছেন! সিরিয়াল কন্ট্রোল চেক করুন।</div>
+
         <div class="spotlight-box">
           <div class="spotlight-title" data-i18n="insideNowLbl">ভেতরে আছেন (Inside Now)</div>
           <div class="spotlight-main" id="spInsideText">--</div>
@@ -695,6 +721,7 @@
 
         <div class="row-btns" style="margin-bottom:16px;">
           <button class="btn btn-primary" id="spCallNextBtn" type="button" data-i18n="callNextBtn">পরবর্তী রোগী ডাকুন</button>
+          <button class="btn btn-outline" id="spUndoNextBtn" type="button" data-i18n="undoNextBtn">ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)</button>
         </div>
 
         <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
@@ -718,7 +745,10 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" id="docCompleteBtn" type="button" style="width:100%;margin-bottom:16px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
+        <div class="row-btns" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="docCompleteBtn" type="button" style="flex:1 1 180px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
+          <button class="btn btn-bell" id="docRingBellBtn" type="button" data-i18n="ringBellBtn">🔔 বেল বাজান (Buzz Serial)</button>
+        </div>
 
         <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
         <div class="list-stack" id="docFullList"></div>
@@ -1010,6 +1040,9 @@
         insideNowLbl: "ভেতরে আছেন (Inside Now)",
         nextUpLbl: "পরবর্তী সিরিয়াল (Next)",
         callNextBtn: "পরবর্তী রোগী ডাকুন",
+        undoNextBtn: "ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)",
+        ringBellBtn: "🔔 বেল বাজান (Buzz Serial)",
+        buzzAlertMsg: "🔔 ডাক্তার বেল বাজিয়েছেন! সিরিয়াল কন্ট্রোল চেক করুন।",
         serialControlHead: "সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ",
         toggleBookingBtn: "সিরিয়াল চালু / বন্ধ করুন",
         chimeDurLbl: "নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
@@ -1097,6 +1130,9 @@
         insideNowLbl: "Inside Now",
         nextUpLbl: "Next Up",
         callNextBtn: "Call Next Patient",
+        undoNextBtn: "Undo Accidental Next",
+        ringBellBtn: "🔔 Ring Bell (Buzz Serial)",
+        buzzAlertMsg: "🔔 Doctor rang the bell! Check Serial control.",
         serialControlHead: "Serial ON / OFF Control",
         toggleBookingBtn: "Toggle Serial ON / OFF",
         chimeDurLbl: "Notification Sound Duration (1, 2, or 3 Seconds)",
@@ -1140,40 +1176,82 @@
     let lang = "bn";
     let activeTicket = null;
     let ticketWatcher = null;
-    let liveInfo = { currentSerial: 0, prioritySerial: 0, notice: "", bookingOpen: true, waitingCount: 0, lastDoneTick: 0, chimeSeconds: 3 };
+    let liveInfo = {
+      currentSerial: 0,
+      prioritySerial: 0,
+      notice: "",
+      bookingOpen: true,
+      waitingCount: 0,
+      lastDoneTick: 0,
+      bellAlertTick: 0,
+      chimeSeconds: 3,
+      prevCallingId: "",
+      prevSerial: 0,
+      prevPrioritySerial: 0
+    };
     let prevDoneTick = 0;
+    let prevBellTick = 0;
     let bookingsMap = {};
     let staffListener = null;
     let isConnected = navigator.onLine;
     let loginMode = "staff";
     let authReady = false;
+    let sharedAudioCtx = null;
 
-    function playAppleStyleChime(durationSec = 3) {
-      const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
+    function unlockAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const pulseCount = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume();
+        }
+        return sharedAudioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
 
-        for (let p = 0; p < pulseCount; p++) {
-          const base = now + p * 0.95;
-          const notes = [
-            { freq: 987.77, offset: 0, dur: 0.12 },
-            { freq: 1318.51, offset: 0.13, dur: 0.28 }
-          ];
-          notes.forEach((n) => {
-            const tStart = base + n.offset;
-            if (tStart - now >= clampedSec) return;
-            const dur = Math.min(n.dur, clampedSec - (tStart - now));
-            if (dur <= 0.02) return;
+    document.addEventListener("pointerdown", unlockAudioContext, { passive: true });
+    document.addEventListener("keydown", unlockAudioContext, { passive: true });
+
+    function playDingDongSound(durationSec = 3, isBuzz = false) {
+      const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
+      const ctx = unlockAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const cycles = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
+
+        for (let c = 0; c < cycles; c++) {
+          const startBase = now + c * 0.96;
+          if (startBase - now >= clampedSec) break;
+
+          const pattern = isBuzz
+            ? [
+                { freq: 1046.5, offset: 0, dur: 0.14, type: "triangle" },
+                { freq: 783.99, offset: 0.16, dur: 0.22, type: "triangle" },
+                { freq: 1046.5, offset: 0.42, dur: 0.14, type: "triangle" },
+                { freq: 783.99, offset: 0.58, dur: 0.24, type: "triangle" }
+              ]
+            : [
+                { freq: 1046.5, offset: 0, dur: 0.28, type: "sine" },
+                { freq: 783.99, offset: 0.28, dur: 0.48, type: "sine" }
+              ];
+
+          pattern.forEach((n) => {
+            const tStart = startBase + n.offset;
+            const remaining = clampedSec - (tStart - now);
+            if (remaining <= 0.03) return;
+            const dur = Math.min(n.dur, remaining);
+
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = "sine";
+            osc.type = n.type;
             osc.frequency.setValueAtTime(n.freq, tStart);
             gain.gain.setValueAtTime(0.0001, tStart);
-            gain.gain.exponentialRampToValueAtTime(0.095, tStart + 0.02);
+            gain.gain.exponentialRampToValueAtTime(isBuzz ? 0.16 : 0.12, tStart + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.0001, tStart + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1182,6 +1260,22 @@
           });
         }
       } catch (_) {}
+    }
+
+    function triggerSerialBuzzVisual() {
+      const panel = document.getElementById("serialPanel");
+      const banner = document.getElementById("serialBuzzBanner");
+      panel.classList.remove("buzzing");
+      void panel.offsetWidth;
+      panel.classList.add("buzzing");
+      banner.classList.add("show");
+      if (navigator.vibrate) {
+        try { navigator.vibrate([220, 120, 220, 120, 300]); } catch (_) {}
+      }
+      setTimeout(() => {
+        panel.classList.remove("buzzing");
+        banner.classList.remove("show");
+      }, 3200);
     }
 
     function getBdDate() {
@@ -1244,6 +1338,7 @@
     }
 
     document.getElementById("langBtn").addEventListener("click", () => {
+      unlockAudioContext();
       setLanguage(lang === "bn" ? "en" : "bn");
     });
 
@@ -1296,6 +1391,7 @@
     }
 
     document.getElementById("openBookBtn").addEventListener("click", () => {
+      unlockAudioContext();
       hidePublicMsg();
       if (!navigator.onLine) {
         showPublicMsg(TEXT[lang].noInternetErr, true);
@@ -1314,6 +1410,7 @@
     });
 
     document.getElementById("openFindBtn").addEventListener("click", () => {
+      unlockAudioContext();
       hidePublicMsg();
       document.getElementById("findModalErr").classList.remove("show");
       document.getElementById("findModal").classList.remove("hidden");
@@ -1373,12 +1470,22 @@
 
     onValue(ref(db, "chamber2/live"), (snap) => {
       const v = snap.val() || {};
-      const nextTick = Number(v.lastDoneTick) || 0;
+      const nextDoneTick = Number(v.lastDoneTick) || 0;
+      const nextBellTick = Number(v.bellAlertTick) || 0;
       const sec = [1, 2, 3].includes(Number(v.chimeSeconds)) ? Number(v.chimeSeconds) : 3;
-      if (prevDoneTick > 0 && nextTick > prevDoneTick) {
-        playAppleStyleChime(sec);
+
+      if (prevDoneTick > 0 && nextDoneTick > prevDoneTick) {
+        playDingDongSound(sec, false);
       }
-      prevDoneTick = nextTick;
+      if (prevBellTick > 0 && nextBellTick > prevBellTick) {
+        playDingDongSound(sec, true);
+        if (auth.currentUser && auth.currentUser.uid === ROLES.SERIAL) {
+          triggerSerialBuzzVisual();
+        }
+      }
+
+      prevDoneTick = nextDoneTick;
+      prevBellTick = nextBellTick;
 
       liveInfo = {
         currentSerial: v.currentSerial || 0,
@@ -1386,8 +1493,12 @@
         notice: v.notice || "",
         bookingOpen: v.bookingOpen !== false,
         waitingCount: v.waitingCount || 0,
-        lastDoneTick: nextTick,
-        chimeSeconds: sec
+        lastDoneTick: nextDoneTick,
+        bellAlertTick: nextBellTick,
+        chimeSeconds: sec,
+        prevCallingId: v.prevCallingId || "",
+        prevSerial: v.prevSerial || 0,
+        prevPrioritySerial: v.prevPrioritySerial || 0
       };
       renderPublicLive();
       if (document.activeElement !== document.getElementById("adminNoticeInput")) {
@@ -1469,6 +1580,7 @@
 
     document.getElementById("bookForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudioContext();
       const errBox = document.getElementById("bookModalErr");
       errBox.classList.remove("show");
 
@@ -1573,6 +1685,7 @@
 
     document.getElementById("findForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudioContext();
       const errBox = document.getElementById("findModalErr");
       errBox.classList.remove("show");
 
@@ -1634,6 +1747,7 @@
 
     const loginModal = document.getElementById("loginModal");
     document.getElementById("openStaffLoginBtn").addEventListener("click", () => {
+      unlockAudioContext();
       loginMode = "staff";
       document.getElementById("loginModalTitle").textContent = TEXT[lang].staffLoginTitle;
       document.getElementById("loginModalErr").classList.remove("show");
@@ -1641,6 +1755,7 @@
     });
 
     document.getElementById("openAdminLoginBtn").addEventListener("click", () => {
+      unlockAudioContext();
       loginMode = "admin";
       document.getElementById("loginModalTitle").textContent = TEXT[lang].adminLoginTitle;
       document.getElementById("loginModalErr").classList.remove("show");
@@ -1651,6 +1766,7 @@
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudioContext();
       const err = document.getElementById("loginModalErr");
       err.classList.remove("show");
       if (!navigator.onLine) {
@@ -1701,9 +1817,12 @@
     }
 
     async function callSpecificPatient(targetId) {
+      unlockAudioContext();
       const all = listSorted();
       const item = bookingsMap[targetId];
       if (!item) return;
+
+      const currentCalling = all.find((x) => x.status === "calling");
 
       for (const b of all) {
         if (b.status === "calling" && b.id !== targetId) {
@@ -1716,13 +1835,46 @@
         payment: "paid"
       });
       await update(ref(db, "chamber2/live"), {
+        prevCallingId: currentCalling ? currentCalling.id : "",
+        prevSerial: currentCalling ? currentCalling.serial : (liveInfo.currentSerial || 0),
+        prevPrioritySerial: currentCalling && currentCalling.isNewborn ? currentCalling.serial : 0,
         currentSerial: item.serial,
         prioritySerial: item.isNewborn ? item.serial : 0
       });
       await updateWaitingTotal();
     }
 
+    async function undoLastCall() {
+      unlockAudioContext();
+      const all = listSorted();
+      const currentCalling = all.find((x) => x.status === "calling");
+      const targetId = liveInfo.prevCallingId;
+
+      if (currentCalling) {
+        await update(ref(db, `chamber2/bookings/${TODAY}/${currentCalling.id}`), { status: "waiting" });
+      }
+
+      if (targetId && bookingsMap[targetId]) {
+        const prevItem = bookingsMap[targetId];
+        await update(ref(db, `chamber2/bookings/${TODAY}/${targetId}`), {
+          status: "calling",
+          payment: "paid"
+        });
+        await update(ref(db, "chamber2/live"), {
+          currentSerial: prevItem.serial,
+          prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
+        });
+      } else {
+        await update(ref(db, "chamber2/live"), {
+          currentSerial: liveInfo.prevSerial || 0,
+          prioritySerial: liveInfo.prevPrioritySerial || 0
+        });
+      }
+      await updateWaitingTotal();
+    }
+
     async function completeInsidePatient() {
+      unlockAudioContext();
       const all = listSorted();
       const inside = all.find((x) => x.status === "calling");
       const nextTick = (Number(liveInfo.lastDoneTick) || 0) + 1;
@@ -1736,7 +1888,14 @@
         lastDoneTick: nextTick
       });
       await updateWaitingTotal();
-      playAppleStyleChime(liveInfo.chimeSeconds);
+      playDingDongSound(liveInfo.chimeSeconds, false);
+    }
+
+    async function ringDoctorBell() {
+      unlockAudioContext();
+      const nextBell = (Number(liveInfo.bellAlertTick) || 0) + 1;
+      await update(ref(db, "chamber2/live"), { bellAlertTick: nextBell });
+      playDingDongSound(liveInfo.chimeSeconds, true);
     }
 
     function renderRolePanels(uid) {
@@ -1851,6 +2010,7 @@
     }
 
     document.getElementById("toggleWalkinFormBtn").addEventListener("click", () => {
+      unlockAudioContext();
       document.getElementById("walkinForm").classList.remove("hidden");
     });
     document.getElementById("closeWalkinFormBtn").addEventListener("click", () => {
@@ -1863,6 +2023,7 @@
 
     document.getElementById("walkinForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudioContext();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -1914,6 +2075,7 @@
 
     document.getElementById("editPatientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudioContext();
       const id = document.getElementById("editBookingId").value;
       const name = document.getElementById("editName").value.trim();
       const ageYears = Math.max(0, Number(document.getElementById("editYears").value) || 0);
@@ -1943,6 +2105,7 @@
     document.getElementById("staffArea").addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-op]");
       if (!btn) return;
+      unlockAudioContext();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -1990,6 +2153,7 @@
     });
 
     document.getElementById("spCallNextBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -2003,13 +2167,40 @@
       }
     });
 
+    document.getElementById("spUndoNextBtn").addEventListener("click", async () => {
+      unlockAudioContext();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      try {
+        await undoLastCall();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
     document.getElementById("docCompleteBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
       }
       try {
         await completeInsidePatient();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("docRingBellBtn").addEventListener("click", async () => {
+      unlockAudioContext();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      try {
+        await ringDoctorBell();
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2022,6 +2213,7 @@
     }
 
     document.getElementById("adminToggleSerialBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       try {
         const nextState = !(liveInfo.bookingOpen !== false);
         await update(ref(db, "chamber2/live"), { bookingOpen: nextState });
@@ -2034,12 +2226,13 @@
     });
 
     document.getElementById("adminSaveChimeBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       try {
         const sec = [1, 2, 3].includes(Number(document.getElementById("adminChimeSec").value))
           ? Number(document.getElementById("adminChimeSec").value)
           : 3;
         await update(ref(db, "chamber2/live"), { chimeSeconds: sec });
-        playAppleStyleChime(sec);
+        playDingDongSound(sec, false);
         showAdminMsg(lang === "bn" ? `সাউন্ড সময় ${sec} সেকেন্ড সেভ হয়েছে।` : `Chime duration saved as ${sec}s.`);
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
@@ -2047,6 +2240,7 @@
     });
 
     document.getElementById("adminSaveNoticeBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       try {
         const txt = document.getElementById("adminNoticeInput").value.trim();
         await update(ref(db, "chamber2/live"), { notice: txt });
@@ -2057,6 +2251,7 @@
     });
 
     document.getElementById("delTodayBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       const ok = confirm(lang === "bn" ? `আজকের (${TODAY}) সব বুকিং ও লক মুছে ফেলবেন?` : `Delete all bookings and locks for ${TODAY}?`);
       if (!ok) return;
       try {
@@ -2065,7 +2260,14 @@
           remove(ref(db, `chamber2/locks/${TODAY}`)),
           remove(ref(db, `chamber2/counters/${TODAY}`)),
           remove(ref(db, `chamber2/ticketLookup/${TODAY}`)),
-          update(ref(db, "chamber2/live"), { currentSerial: 0, prioritySerial: 0, waitingCount: 0 })
+          update(ref(db, "chamber2/live"), {
+            currentSerial: 0,
+            prioritySerial: 0,
+            waitingCount: 0,
+            prevCallingId: "",
+            prevSerial: 0,
+            prevPrioritySerial: 0
+          })
         ]);
         unlockDeviceBookingUI();
         showAdminMsg(lang === "bn" ? "আজকের সব ডাটা মুছে ফেলা হয়েছে।" : "Today's data deleted.");
@@ -2075,6 +2277,7 @@
     });
 
     document.getElementById("delByDateBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       const targetDate = document.getElementById("adminDateInput").value;
       if (!targetDate) return;
       const ok = confirm(lang === "bn" ? `${targetDate} তারিখের সব ডাটা মুছে ফেলবেন?` : `Delete all data for ${targetDate}?`);
@@ -2094,6 +2297,7 @@
     });
 
     document.getElementById("delAllBtn").addEventListener("click", async () => {
+      unlockAudioContext();
       const ok = confirm(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা স্থায়ীভাবে মুছে ফেলবেন?" : "Permanently delete ALL server data?");
       if (!ok) return;
       try {
