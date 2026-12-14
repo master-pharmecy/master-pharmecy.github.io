@@ -111,28 +111,6 @@
       gap: 8px;
     }
 
-    .sound-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      color: #92400e;
-      transition: all 0.15s ease;
-    }
-
-    .sound-pill.ready {
-      border-color: #99f6e4;
-      background: #f0fdfa;
-      color: #0f766e;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -206,16 +184,6 @@
 
     .btn-danger-outline:hover:not(:disabled) {
       background: var(--danger-bg);
-    }
-
-    .btn-bell {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #f59e0b;
-    }
-
-    .btn-bell:hover:not(:disabled) {
-      background: #fde68a;
     }
 
     .banner-wrap {
@@ -661,7 +629,6 @@
         <div class="site-brand" data-i18n="brandName">মাস্টার ফার্মেসী</div>
       </div>
       <div class="header-controls">
-        <button class="sound-pill" id="soundStatusBtn" type="button" data-i18n="soundTapHint">🔔 বেল চালু করতে ট্যাপ করুন</button>
         <button class="btn btn-outline btn-sm" id="langBtn" type="button">English</button>
         <button class="btn btn-danger-outline btn-sm hidden" id="logoutBtn" type="button" data-i18n="logout">লগআউট</button>
       </div>
@@ -826,10 +793,7 @@
           </div>
         </div>
 
-        <div class="row-btns" style="margin-bottom:16px;">
-          <button class="btn btn-primary" id="docCompleteBtn" type="button" style="flex:1 1 180px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
-          <button class="btn btn-bell" id="docRingBellBtn" type="button" data-i18n="ringBellBtn">🔔 বেল বাজান</button>
-        </div>
+        <button class="btn btn-primary" id="docCompleteBtn" type="button" style="width:100%;margin-bottom:16px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
 
         <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
         <div class="list-stack" id="docFullList"></div>
@@ -1092,8 +1056,6 @@
         pageTitle: "Master Pharmacy",
         offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
         brandName: "মাস্টার ফার্মেসী",
-        soundTapHint: "🔔 বেল চালু করতে ট্যাপ করুন",
-        soundReadyText: "🔔 বেল চালু",
         logout: "লগআউট",
         serialOn: "চালু (ON)",
         serialOff: "বন্ধ (OFF)",
@@ -1143,7 +1105,6 @@
         nextUpLbl: "পরবর্তী সিরিয়াল (Next)",
         callNextBtn: "পরবর্তী রোগী ডাকুন",
         undoNextBtn: "ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)",
-        ringBellBtn: "🔔 বেল বাজান",
         buzzAlertMsg: "🔔 বেল অ্যালার্ট! সিরিয়াল অবস্থা চেক করুন।",
         serialControlHead: "সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ",
         toggleBookingBtn: "সিরিয়াল চালু / বন্ধ করুন",
@@ -1187,8 +1148,6 @@
         pageTitle: "Master Pharmacy",
         offlineBanner: "No internet connection! Please check your network.",
         brandName: "Master Pharmacy",
-        soundTapHint: "🔔 Tap to Enable Bell",
-        soundReadyText: "🔔 Bell Active",
         logout: "Logout",
         serialOn: "ON",
         serialOff: "OFF",
@@ -1238,7 +1197,6 @@
         nextUpLbl: "Next Up",
         callNextBtn: "Call Next Patient",
         undoNextBtn: "Undo Accidental Next",
-        ringBellBtn: "🔔 Ring Bell",
         buzzAlertMsg: "🔔 Bell Alert! Check Serial status.",
         serialControlHead: "Serial ON / OFF Control",
         toggleBookingBtn: "Toggle Serial ON / OFF",
@@ -1302,16 +1260,8 @@
     let loginMode = "staff";
     let authReady = false;
     let sharedAudioCtx = null;
-    let soundReady = false;
 
-    function updateSoundPillUI() {
-      const pill = document.getElementById("soundStatusBtn");
-      if (!pill) return;
-      pill.classList.toggle("ready", soundReady);
-      pill.textContent = soundReady ? TEXT[lang].soundReadyText : TEXT[lang].soundTapHint;
-    }
-
-    async function unlockAudioContext() {
+    async function initAndResumeAudio() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -1319,28 +1269,25 @@
         if (sharedAudioCtx.state === "suspended") {
           await sharedAudioCtx.resume();
         }
-        if (sharedAudioCtx.state === "running") {
-          soundReady = true;
-          updateSoundPillUI();
-        }
         return sharedAudioCtx;
       } catch (_) {
         return null;
       }
     }
 
-    document.addEventListener("pointerdown", () => { unlockAudioContext(); }, { passive: true });
-    document.addEventListener("touchstart", () => { unlockAudioContext(); }, { passive: true });
-    document.addEventListener("keydown", () => { unlockAudioContext(); }, { passive: true });
-
-    document.getElementById("soundStatusBtn").addEventListener("click", async () => {
-      await unlockAudioContext();
-      playLoudBellBuzz(1);
+    initAndResumeAudio();
+    window.addEventListener("DOMContentLoaded", () => { initAndResumeAudio(); });
+    document.addEventListener("pointerdown", () => { initAndResumeAudio(); }, { passive: true });
+    document.addEventListener("touchstart", () => { initAndResumeAudio(); }, { passive: true });
+    document.addEventListener("click", () => { initAndResumeAudio(); }, { passive: true });
+    document.addEventListener("keydown", () => { initAndResumeAudio(); }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") initAndResumeAudio();
     });
 
     async function playLoudBellBuzz(durationSec = 3) {
       const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
-      const ctx = await unlockAudioContext();
+      const ctx = await initAndResumeAudio();
       if (!ctx) return;
 
       try {
@@ -1398,7 +1345,7 @@
     }
 
     async function emitLoudBellAll() {
-      await unlockAudioContext();
+      await initAndResumeAudio();
       const nextSeq = (Number(liveInfo.bellSeq) || 0) + 1;
       lastKnownBellSeq = nextSeq;
       await update(ref(db, "chamber2/live"), { bellSeq: nextSeq, alertTick: nextSeq });
@@ -1458,7 +1405,6 @@
         const k = el.getAttribute("data-i18n-placeholder");
         if (TEXT[nextLang][k]) el.setAttribute("placeholder", TEXT[nextLang][k]);
       });
-      updateSoundPillUI();
       renderPublicLive();
       if (activeTicket) renderTicketView(activeTicket);
       if (auth.currentUser && Object.values(ROLES).includes(auth.currentUser.uid)) {
@@ -1470,7 +1416,7 @@
     }
 
     document.getElementById("langBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       setLanguage(lang === "bn" ? "en" : "bn");
     });
 
@@ -1524,7 +1470,7 @@
     }
 
     document.getElementById("openBookBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       hidePublicMsg();
       if (!navigator.onLine) {
         showPublicMsg(TEXT[lang].noInternetErr, true);
@@ -1547,7 +1493,7 @@
     });
 
     document.getElementById("openFindBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       hidePublicMsg();
       document.getElementById("findModalErr").classList.remove("show");
       document.getElementById("findModal").classList.remove("hidden");
@@ -1733,7 +1679,7 @@
 
     document.getElementById("bookForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      unlockAudioContext();
+      initAndResumeAudio();
       const errBox = document.getElementById("bookModalErr");
       errBox.classList.remove("show");
 
@@ -1839,7 +1785,7 @@
 
     document.getElementById("findForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      unlockAudioContext();
+      initAndResumeAudio();
       const errBox = document.getElementById("findModalErr");
       errBox.classList.remove("show");
 
@@ -1901,7 +1847,7 @@
 
     const loginModal = document.getElementById("loginModal");
     document.getElementById("openStaffLoginBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       loginMode = "staff";
       document.getElementById("loginModalTitle").textContent = TEXT[lang].staffLoginTitle;
       document.getElementById("loginModalErr").classList.remove("show");
@@ -1909,7 +1855,7 @@
     });
 
     document.getElementById("openAdminLoginBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       loginMode = "admin";
       document.getElementById("loginModalTitle").textContent = TEXT[lang].adminLoginTitle;
       document.getElementById("loginModalErr").classList.remove("show");
@@ -1920,7 +1866,7 @@
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      unlockAudioContext();
+      initAndResumeAudio();
       const err = document.getElementById("loginModalErr");
       err.classList.remove("show");
       if (!navigator.onLine) {
@@ -1978,7 +1924,7 @@
     }
 
     async function callSpecificPatient(targetId) {
-      await unlockAudioContext();
+      await initAndResumeAudio();
       const all = listSorted();
       const item = bookingsMap[targetId];
       if (!item) return;
@@ -2007,7 +1953,7 @@
     }
 
     async function undoLastCall() {
-      await unlockAudioContext();
+      await initAndResumeAudio();
       const all = listSorted();
       const currentCalling = all.find((x) => x.status === "calling");
       const targetId = liveInfo.prevCallingId;
@@ -2042,7 +1988,7 @@
     }
 
     async function completeInsidePatient() {
-      await unlockAudioContext();
+      await initAndResumeAudio();
       const all = listSorted();
       const inside = all.find((x) => x.status === "calling");
 
@@ -2093,7 +2039,7 @@
     }
 
     document.getElementById("docOverviewBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       document.getElementById("overviewSearch").value = "";
       renderOverviewModal();
       document.getElementById("overviewModal").classList.remove("hidden");
@@ -2225,7 +2171,7 @@
     }
 
     document.getElementById("toggleWalkinFormBtn").addEventListener("click", () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       document.getElementById("walkinForm").classList.remove("hidden");
     });
     document.getElementById("closeWalkinFormBtn").addEventListener("click", () => {
@@ -2238,7 +2184,7 @@
 
     document.getElementById("walkinForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      unlockAudioContext();
+      initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -2290,7 +2236,7 @@
 
     document.getElementById("editPatientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      unlockAudioContext();
+      initAndResumeAudio();
       const id = document.getElementById("editBookingId").value;
       const name = document.getElementById("editName").value.trim();
       const ageYears = Math.max(0, Number(document.getElementById("editYears").value) || 0);
@@ -2320,7 +2266,7 @@
     document.getElementById("staffArea").addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-op]");
       if (!btn) return;
-      unlockAudioContext();
+      initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -2373,7 +2319,7 @@
     });
 
     document.getElementById("spCallNextBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -2388,7 +2334,7 @@
     });
 
     document.getElementById("spUndoNextBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
@@ -2401,26 +2347,13 @@
     });
 
     document.getElementById("docCompleteBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
       }
       try {
         await completeInsidePatient();
-      } catch (err) {
-        alert(formatErrorText(err));
-      }
-    });
-
-    document.getElementById("docRingBellBtn").addEventListener("click", async () => {
-      unlockAudioContext();
-      if (!navigator.onLine) {
-        alert(TEXT[lang].noInternetErr);
-        return;
-      }
-      try {
-        await emitLoudBellAll();
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2433,7 +2366,7 @@
     }
 
     document.getElementById("adminToggleSerialBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       try {
         const nextState = !(liveInfo.bookingOpen !== false);
         await update(ref(db, "chamber2/live"), { bookingOpen: nextState });
@@ -2446,7 +2379,7 @@
     });
 
     document.getElementById("adminSaveChimeBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       try {
         const sec = [1, 2, 3].includes(Number(document.getElementById("adminChimeSec").value))
           ? Number(document.getElementById("adminChimeSec").value)
@@ -2460,7 +2393,7 @@
     });
 
     document.getElementById("adminSaveNoticeBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       try {
         const txt = document.getElementById("adminNoticeInput").value.trim();
         await update(ref(db, "chamber2/live"), { notice: txt });
@@ -2471,7 +2404,7 @@
     });
 
     document.getElementById("delTodayBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       const ok = confirm(lang === "bn" ? `আজকের (${TODAY}) সব বুকিং ও লক মুছে ফেলবেন?` : `Delete all bookings and locks for ${TODAY}?`);
       if (!ok) return;
       try {
@@ -2497,7 +2430,7 @@
     });
 
     document.getElementById("delByDateBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       const targetDate = document.getElementById("adminDateInput").value;
       if (!targetDate) return;
       const ok = confirm(lang === "bn" ? `${targetDate} তারিখের সব ডাটা মুছে ফেলবেন?` : `Delete all data for ${targetDate}?`);
@@ -2517,7 +2450,7 @@
     });
 
     document.getElementById("delAllBtn").addEventListener("click", async () => {
-      unlockAudioContext();
+      initAndResumeAudio();
       const ok = confirm(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা স্থায়ীভাবে মুছে ফেলবেন?" : "Permanently delete ALL server data?");
       if (!ok) return;
       try {
