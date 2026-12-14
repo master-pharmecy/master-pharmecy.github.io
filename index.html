@@ -20,7 +20,6 @@
       --primary: #0f766e;
       --primary-hover: #115e59;
       --primary-soft: #f0fdfa;
-      --accent: #0369a1;
       --gold-bg: #fffbeb;
       --gold-border: #fde68a;
       --gold-text: #92400e;
@@ -190,45 +189,18 @@
       object-fit: cover;
     }
 
-    .banner-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface-soft);
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .phone-link {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
     .live-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       margin-bottom: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .live-strip {
-        grid-template-columns: 1fr 1fr;
-      }
-      .live-box.status-span {
-        grid-column: span 2;
-      }
     }
 
     .live-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 14px;
     }
 
     .live-lbl {
@@ -237,31 +209,12 @@
     }
 
     .live-num {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 800;
       color: var(--primary);
       font-family: 'Inter', sans-serif;
       line-height: 1.15;
       margin-top: 2px;
-    }
-
-    .serial-state-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .state-on {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .state-off {
-      background: #fee2e2;
-      color: #991b1b;
     }
 
     .notice-box {
@@ -535,40 +488,39 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 13px;
       color: var(--muted);
     }
 
     .footer-tag {
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .tiny-auth-row {
       display: flex;
       justify-content: center;
       gap: 12px;
-      margin-top: 4px;
     }
 
     .tiny-lock-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11px;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
     .tiny-lock-btn:hover {
-      color: var(--text);
-      border-color: #cbd5e1;
+      background: #e2e8f0;
     }
 
     .modal-bg {
@@ -619,15 +571,6 @@
     <div id="publicArea">
       <section class="banner-wrap">
         <img id="bannerImg" class="banner-img" src="banner.png" alt="Master Pharmacy" />
-        <div id="bannerFallback" class="hidden" style="padding:18px;">
-          <div style="font-size:22px;font-weight:700;" data-i18n="docName">ডা. মোহাম্মদ হেলাল উদ্দিন</div>
-          <div style="font-size:14px;color:#475569;" data-i18n="docRole">শিশু রোগ বিশেষজ্ঞ • প্রোঃ মোঃ বেলায়েত হোসেন</div>
-          <div style="font-size:14px;margin-top:4px;" data-i18n="address">ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া</div>
-        </div>
-        <div class="banner-meta-bar">
-          <div><strong data-i18n="docName">ডা. মোহাম্মদ হেলাল উদ্দিন</strong></div>
-          <div>📞 <span data-i18n="serialLbl">সিরিয়ালের জন্য:</span> <a class="phone-link" href="tel:01720234322" data-i18n="helplineNum">০১৭২০-২৩৪৩২২</a></div>
-        </div>
       </section>
 
       <div class="live-strip">
@@ -638,10 +581,6 @@
         <div class="live-box">
           <div class="live-lbl" data-i18n="waitingLbl">অপেক্ষমান রোগী</div>
           <div class="live-num" id="waitingVal">0</div>
-        </div>
-        <div class="live-box status-span">
-          <div class="live-lbl" data-i18n="serialStatusLbl">সিরিয়াল অবস্থা</div>
-          <div id="serialStateBadge" class="serial-state-pill state-on">--</div>
         </div>
       </div>
 
@@ -798,6 +737,18 @@
           <button class="btn btn-primary" id="adminToggleSerialBtn" type="button" data-i18n="toggleBookingBtn">সিরিয়াল চালু / বন্ধ করুন</button>
         </div>
 
+        <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <label for="adminChimeSec" data-i18n="chimeDurLbl">নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="adminChimeSec" style="max-width:180px;">
+              <option value="1" data-i18n="sec1">1 Second (১ সেকেন্ড)</option>
+              <option value="2" data-i18n="sec2">2 Seconds (২ সেকেন্ড)</option>
+              <option value="3" selected data-i18n="sec3">3 Seconds (৩ সেকেন্ড)</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="adminSaveChimeBtn" type="button" data-i18n="saveChimeBtn">সাউন্ড সেভ</button>
+          </div>
+        </div>
+
         <div class="field">
           <label for="adminNoticeInput" data-i18n="noticeInputLbl">নোটিশ আপডেট করুন</label>
           <textarea id="adminNoticeInput" rows="2" maxlength="250"></textarea>
@@ -834,14 +785,13 @@
 
     <footer class="footer">
       <div class="footer-tag" data-i18n="poweredBy">Powered By TeamFAMILY © 2026</div>
-      <div data-i18n="footerAddr">ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া</div>
       <div class="tiny-auth-row">
         <button class="tiny-lock-btn" id="openStaffLoginBtn" type="button">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>
           <span data-i18n="staffLoginBtn">স্টাফ লগইন</span>
         </button>
         <button class="tiny-lock-btn" id="openAdminLoginBtn" type="button">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>
           <span data-i18n="adminLoginBtn">অ্যাডমিন লগইন</span>
         </button>
       </div>
@@ -1016,17 +966,11 @@
         offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
         brandName: "মাস্টার ফার্মেসী",
         logout: "লগআউট",
-        docName: "ডা. মোহাম্মদ হেলাল উদ্দিন",
-        docRole: "শিশু রোগ বিশেষজ্ঞ • প্রোঃ মোঃ বেলায়েত হোসেন",
-        address: "ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া",
-        serialLbl: "সিরিয়ালের জন্য:",
-        helplineNum: "০১৭২০-২৩৪৩২২",
-        runningSerialLbl: "বর্তমান চলমান সিরিয়াল",
-        waitingLbl: "অপেক্ষমান রোগী",
-        serialStatusLbl: "সিরিয়াল অবস্থা",
         serialOn: "চালু (ON)",
         serialOff: "বন্ধ (OFF)",
         noticeTitle: "নোটিশ",
+        runningSerialLbl: "বর্তমান চলমান সিরিয়াল",
+        waitingLbl: "অপেক্ষমান রোগী",
         openBookBtn: "সিরিয়াল বুক করুন",
         openFindBtn: "টিকেট দেখুন",
         bookFormTitle: "সিরিয়াল বুকিং",
@@ -1068,6 +1012,11 @@
         callNextBtn: "পরবর্তী রোগী ডাকুন",
         serialControlHead: "সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ",
         toggleBookingBtn: "সিরিয়াল চালু / বন্ধ করুন",
+        chimeDurLbl: "নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
+        sec1: "1 Second (১ সেকেন্ড)",
+        sec2: "2 Seconds (২ সেকেন্ড)",
+        sec3: "3 Seconds (৩ সেকেন্ড)",
+        saveChimeBtn: "সাউন্ড সেভ",
         noticeInputLbl: "নোটিশ আপডেট করুন",
         saveNoticeBtn: "নোটিশ সেভ করুন",
         fullListLbl: "সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)",
@@ -1080,8 +1029,7 @@
         delAllTitle: "সম্পূর্ণ সার্ভার ডাটা মুছুন",
         delAllSub: "সব তারিখের বুকিং, কাউন্টার, লক ও নোটিশ স্থায়ীভাবে মুছে যাবে",
         delAllBtn: "সব ডাটা ডিলিট",
-        poweredBy: "Powered By TeamFAMILY# OR (R) 2026",
-        footerAddr: "ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া",
+        poweredBy: "Powered By TeamFAMILY © 2026",
         staffLoginBtn: "স্টাফ লগইন",
         adminLoginBtn: "অ্যাডমিন লগইন",
         staffLoginTitle: "স্টাফ লগইন",
@@ -1105,17 +1053,11 @@
         offlineBanner: "No internet connection! Please check your network.",
         brandName: "Master Pharmacy",
         logout: "Logout",
-        docName: "Dr. Mohammad Helal Uddin",
-        docRole: "Child Specialist • Prop: Md. Belayet Hossain",
-        address: "Chhayfullakandi Bazar, Bancharampur, Brahmanbaria",
-        serialLbl: "For Serial:",
-        helplineNum: "01720-234322",
-        runningSerialLbl: "Running Serial",
-        waitingLbl: "Waiting Patients",
-        serialStatusLbl: "Serial Status",
         serialOn: "ON",
         serialOff: "OFF",
         noticeTitle: "Notice",
+        runningSerialLbl: "Running Serial",
+        waitingLbl: "Waiting Patients",
         openBookBtn: "Book Serial",
         openFindBtn: "Find Ticket",
         bookFormTitle: "Book Serial",
@@ -1157,6 +1099,11 @@
         callNextBtn: "Call Next Patient",
         serialControlHead: "Serial ON / OFF Control",
         toggleBookingBtn: "Toggle Serial ON / OFF",
+        chimeDurLbl: "Notification Sound Duration (1, 2, or 3 Seconds)",
+        sec1: "1 Second",
+        sec2: "2 Seconds",
+        sec3: "3 Seconds",
+        saveChimeBtn: "Save Sound",
         noticeInputLbl: "Update Live Notice",
         saveNoticeBtn: "Save Notice",
         fullListLbl: "Full Patient List (0–30 Days Newborn First)",
@@ -1169,8 +1116,7 @@
         delAllTitle: "Delete All Server Data",
         delAllSub: "Permanently deletes all bookings, counters, locks, and notices",
         delAllBtn: "Delete All Data",
-        poweredBy: "Powered By TeamFAMILY# OR (R) 2026",
-        footerAddr: "Chhayfullakandi Bazar, Bancharampur, Brahmanbaria",
+        poweredBy: "Powered By TeamFAMILY © 2026",
         staffLoginBtn: "Staff Login",
         adminLoginBtn: "Admin Login",
         staffLoginTitle: "Staff Login",
@@ -1194,38 +1140,47 @@
     let lang = "bn";
     let activeTicket = null;
     let ticketWatcher = null;
-    let liveInfo = { currentSerial: 0, prioritySerial: 0, notice: "", bookingOpen: true, waitingCount: 0, lastDoneTick: 0 };
+    let liveInfo = { currentSerial: 0, prioritySerial: 0, notice: "", bookingOpen: true, waitingCount: 0, lastDoneTick: 0, chimeSeconds: 3 };
     let prevDoneTick = 0;
     let bookingsMap = {};
     let staffListener = null;
     let isConnected = navigator.onLine;
     let loginMode = "staff";
+    let authReady = false;
 
-    function playAppleStyleChime() {
+    function playAppleStyleChime(durationSec = 3) {
+      const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
+        const pulseCount = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
 
-        const tones = [
-          { freq: 880, start: now, dur: 0.11 },
-          { freq: 1174.66, start: now + 0.11, dur: 0.22 }
-        ];
-
-        tones.forEach((t) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(t.freq, t.start);
-          gain.gain.setValueAtTime(0.0001, t.start);
-          gain.gain.exponentialRampToValueAtTime(0.09, t.start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t.start + t.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t.start);
-          osc.stop(t.start + t.dur + 0.02);
-        });
+        for (let p = 0; p < pulseCount; p++) {
+          const base = now + p * 0.95;
+          const notes = [
+            { freq: 987.77, offset: 0, dur: 0.12 },
+            { freq: 1318.51, offset: 0.13, dur: 0.28 }
+          ];
+          notes.forEach((n) => {
+            const tStart = base + n.offset;
+            if (tStart - now >= clampedSec) return;
+            const dur = Math.min(n.dur, clampedSec - (tStart - now));
+            if (dur <= 0.02) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, tStart);
+            gain.gain.setValueAtTime(0.0001, tStart);
+            gain.gain.exponentialRampToValueAtTime(0.095, tStart + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, tStart + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(tStart);
+            osc.stop(tStart + dur + 0.02);
+          });
+        }
       } catch (_) {}
     }
 
@@ -1239,11 +1194,6 @@
     const TODAY = getBdDate();
     document.getElementById("adminTodayLabel").textContent = TODAY;
     document.getElementById("adminDateInput").value = TODAY;
-
-    document.getElementById("bannerImg").addEventListener("error", () => {
-      document.getElementById("bannerImg").classList.add("hidden");
-      document.getElementById("bannerFallback").classList.remove("hidden");
-    });
 
     function updateConnectionUI(online) {
       isConnected = online;
@@ -1414,10 +1364,6 @@
         liveInfo.notice || (lang === "bn" ? "সর্বশেষ নোটিশ এখানে দেখানো হবে।" : "Latest chamber notice appears here.");
 
       const isOn = liveInfo.bookingOpen !== false;
-      const badge = document.getElementById("serialStateBadge");
-      badge.textContent = isOn ? TEXT[lang].serialOn : TEXT[lang].serialOff;
-      badge.className = `serial-state-pill ${isOn ? "state-on" : "state-off"}`;
-
       const adminBadge = document.getElementById("adminSerialStateBadge");
       adminBadge.textContent = isOn ? TEXT[lang].serialOn : TEXT[lang].serialOff;
       adminBadge.className = `badge ${isOn ? "b-paid" : "b-absent"}`;
@@ -1428,8 +1374,9 @@
     onValue(ref(db, "chamber2/live"), (snap) => {
       const v = snap.val() || {};
       const nextTick = Number(v.lastDoneTick) || 0;
+      const sec = [1, 2, 3].includes(Number(v.chimeSeconds)) ? Number(v.chimeSeconds) : 3;
       if (prevDoneTick > 0 && nextTick > prevDoneTick) {
-        playAppleStyleChime();
+        playAppleStyleChime(sec);
       }
       prevDoneTick = nextTick;
 
@@ -1439,11 +1386,15 @@
         notice: v.notice || "",
         bookingOpen: v.bookingOpen !== false,
         waitingCount: v.waitingCount || 0,
-        lastDoneTick: nextTick
+        lastDoneTick: nextTick,
+        chimeSeconds: sec
       };
       renderPublicLive();
       if (document.activeElement !== document.getElementById("adminNoticeInput")) {
         document.getElementById("adminNoticeInput").value = liveInfo.notice;
+      }
+      if (document.activeElement !== document.getElementById("adminChimeSec")) {
+        document.getElementById("adminChimeSec").value = String(sec);
       }
     });
 
@@ -1480,7 +1431,11 @@
       });
     }
 
-    async function restoreByFootprintOrStorage() {
+    async function restoreVisitorByFootprint() {
+      if (!authReady) return;
+      const uid = auth.currentUser ? auth.currentUser.uid : null;
+      if (uid && Object.values(ROLES).includes(uid)) return;
+
       const cached = localStorage.getItem(`mp_t_${TODAY}`);
       if (cached) {
         try {
@@ -1511,8 +1466,6 @@
         }
       } catch (_) {}
     }
-
-    restoreByFootprintOrStorage();
 
     document.getElementById("bookForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1730,7 +1683,7 @@
       }
       bookingsMap = {};
       await signOut(auth);
-      restoreByFootprintOrStorage();
+      restoreVisitorByFootprint();
     });
 
     function listSorted() {
@@ -1783,7 +1736,7 @@
         lastDoneTick: nextTick
       });
       await updateWaitingTotal();
-      playAppleStyleChime();
+      playAppleStyleChime(liveInfo.chimeSeconds);
     }
 
     function renderRolePanels(uid) {
@@ -2080,6 +2033,19 @@
       }
     });
 
+    document.getElementById("adminSaveChimeBtn").addEventListener("click", async () => {
+      try {
+        const sec = [1, 2, 3].includes(Number(document.getElementById("adminChimeSec").value))
+          ? Number(document.getElementById("adminChimeSec").value)
+          : 3;
+        await update(ref(db, "chamber2/live"), { chimeSeconds: sec });
+        playAppleStyleChime(sec);
+        showAdminMsg(lang === "bn" ? `সাউন্ড সময় ${sec} সেকেন্ড সেভ হয়েছে।` : `Chime duration saved as ${sec}s.`);
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
     document.getElementById("adminSaveNoticeBtn").addEventListener("click", async () => {
       try {
         const txt = document.getElementById("adminNoticeInput").value.trim();
@@ -2140,6 +2106,7 @@
     });
 
     onAuthStateChanged(auth, (user) => {
+      authReady = true;
       const uid = user ? user.uid : null;
       const isAuthorizedRole = !!(uid && Object.values(ROLES).includes(uid));
 
@@ -2162,6 +2129,8 @@
           bookingsMap = snap.val() || {};
           renderRolePanels(uid);
         });
+      } else {
+        restoreVisitorByFootprint();
       }
     });
   </script>
