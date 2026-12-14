@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Pharmacy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M25 10h14v15h15v14H39v15H25V39H10V25h15z' fill='%23dc2626'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #0369a1;
+      --gold-bg: #fffbeb;
+      --gold-border: #fde68a;
+      --gold-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    body.is-desktop .wrap {
+      padding: 24px 20px;
+    }
+
+    .offline-bar {
+      background: var(--danger);
+      color: #ffffff;
+      text-align: center;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .offline-bar.show {
+      display: block;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cross-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .site-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 13px;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+
+    .banner-wrap {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .banner-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .phone-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .live-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .live-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .live-lbl {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .live-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .notice-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .notice-title {
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .action-bar .btn {
+      flex: 1 1 200px;
+      padding: 13px 18px;
+      font-size: 16px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .close-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .age-triple {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .age-sub-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+
+    .newborn-alert {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .newborn-alert.show {
+      display: block;
+    }
+
+    .msg-box {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .msg-box.show { display: block; }
+    .msg-err { background: var(--danger-bg); border: 1px solid #fca5a5; color: var(--danger); font-weight: 600; }
+    .msg-ok { background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary); font-weight: 600; }
+
+    .ticket-box {
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-serial-big {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1;
+    }
+
+    .ticket-pin-box {
+      text-align: right;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nb-tag {
+      display: inline-block;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .ticket-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-rows span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .b-pending { background: #fef3c7; color: #92400e; }
+    .b-paid { background: #dcfce7; color: #166534; }
+    .b-calling { background: #e0f2fe; color: #075985; }
+    .b-absent { background: #fee2e2; color: #991b1b; }
+    .b-done { background: #f1f5f9; color: #334155; }
+
+    .list-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-row.nb-row {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+
+    .row-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .staff-trigger {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      margin: auto;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="offlineBar" class="offline-bar" data-i18n="offlineBanner">কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।</div>
+
+    <header class="header-bar">
+      <div class="brand-row">
+        <div class="cross-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#dc2626">
+            <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="site-brand" data-i18n="brandName">মাস্টার ফার্মেসী</div>
+          <div class="site-sub" data-i18n="chamberSub">চেম্বার-২ • ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="btn btn-outline btn-sm" id="langBtn" type="button">English</button>
+        <button class="btn btn-danger-outline btn-sm hidden" id="logoutBtn" type="button" data-i18n="logout">লগআউট</button>
+      </div>
+    </header>
+
+    <div id="publicArea">
+      <section class="banner-wrap">
+        <img id="bannerImg" class="banner-img" src="banner.png" alt="মাস্টার ফার্মেসী — ডা. মোহাম্মদ হেলাল উদ্দিন" />
+        <div id="bannerFallback" class="hidden" style="padding:18px;">
+          <div style="font-size:22px;font-weight:700;" data-i18n="docName">ডা. মোহাম্মদ হেলাল উদ্দিন</div>
+          <div style="font-size:14px;color:#475569;" data-i18n="docRole">শিশু রোগ বিশেষজ্ঞ • মাস্টার ফার্মেসী (প্রোঃ মোঃ বেলায়েত হোসেন)</div>
+          <div style="font-size:14px;margin-top:4px;" data-i18n="address">ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া</div>
+        </div>
+        <div class="banner-meta-bar">
+          <div><strong data-i18n="chamberBadge">চেম্বার-২ • মাস্টার ফার্মেসী</strong></div>
+          <div>📞 <span data-i18n="serialLbl">সিরিয়ালের জন্য:</span> <a class="phone-link" href="tel:01720234322" data-i18n="helplineNum">০১৭২০-২৩৪৩২২</a></div>
+        </div>
+      </section>
+
+      <div class="live-strip">
+        <div class="live-box">
+          <div class="live-lbl" data-i18n="runningSerialLbl">বর্তমান চলমান সিরিয়াল</div>
+          <div class="live-num" id="runningSerialVal">--</div>
+        </div>
+        <div class="live-box">
+          <div class="live-lbl" data-i18n="waitingLbl">অপেক্ষমান রোগী</div>
+          <div class="live-num" id="waitingVal">0</div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <div class="notice-title" data-i18n="noticeTitle">নোটিশ</div>
+        <div id="noticeVal">লোড হচ্ছে...</div>
+      </div>
+
+      <div id="publicMsg" class="msg-box"></div>
+
+      <div class="action-bar" id="publicActionBar">
+        <button class="btn btn-primary" id="openBookBtn" type="button" data-i18n="openBookBtn">সিরিয়াল বুক করুন</button>
+        <button class="btn btn-outline" id="openFindBtn" type="button" data-i18n="openFindBtn">টিকেট দেখুন</button>
+      </div>
+
+      <section class="panel-card hidden" id="ticketSection">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="ticketTitle">আপনার ডিজিটাল সিরিয়াল টিকেট</h2>
+          <span class="badge b-paid" data-i18n="deviceLockedTag">এই ডিভাইসে সংরক্ষিত</span>
+        </div>
+
+        <div class="ticket-box">
+          <div class="ticket-top">
+            <div>
+              <div style="font-size:12px;color:#475569;" data-i18n="serialNoLbl">সিরিয়াল নম্বর</div>
+              <div class="ticket-serial-big" id="tkSerial">#--</div>
+            </div>
+            <div class="ticket-pin-box">
+              <div style="font-size:11px;color:#475569;" data-i18n="pinLbl">পিন কোড</div>
+              <div id="tkPin">----</div>
+            </div>
+          </div>
+
+          <div id="tkNewbornBadge" class="nb-tag hidden" data-i18n="nbBadge">★ নবজাতক অগ্রাধিকার (০–৩০ দিন)</div>
+
+          <div class="ticket-rows">
+            <div><span data-i18n="tkNameLbl">নাম</span><strong id="tkName">-</strong></div>
+            <div><span data-i18n="tkAgeLbl">বয়স</span><strong id="tkAge">-</strong></div>
+            <div><span data-i18n="tkPhoneLbl">মোবাইল</span><strong id="tkPhone">-</strong></div>
+            <div><span data-i18n="tkDateLbl">তারিখ</span><strong id="tkDate">-</strong></div>
+            <div><span data-i18n="tkTypeLbl">ধরন</span><strong id="tkType">-</strong></div>
+            <div><span data-i18n="tkStatusLbl">অবস্থা</span><div id="tkStatus"></div></div>
+          </div>
+
+          <button class="btn btn-primary" id="savePngBtn" type="button" style="width:100%;" data-i18n="savePngBtn">টিকেট ডাউনলোড (PNG)</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="staffArea" class="hidden">
+      <div id="layer1Box" class="panel-card hidden">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="l1Title">লেয়ার ১: ফি ও কনফার্মেশন ডেস্ক</h2>
+          <span class="badge b-paid" id="l1PaidBadge">Paid: 0</span>
+        </div>
+
+        <form id="walkinForm" style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;margin-bottom:10px;" data-i18n="walkinHead">নতুন কাউন্টার / ফোনহীন রোগী এন্ট্রি</div>
+          <div class="field">
+            <label for="wName" data-i18n="nameLbl">রোগী / শিশুর নাম *</label>
+            <input type="text" id="wName" maxlength="50" required />
+          </div>
+          <div class="field">
+            <label data-i18n="ageSimpleLbl">বয়স</label>
+            <div class="age-triple">
+              <div>
+                <div class="age-sub-lbl" data-i18n="yearsLbl">বছর</div>
+                <input type="number" id="wYears" min="0" value="0" />
+              </div>
+              <div>
+                <div class="age-sub-lbl" data-i18n="monthsLbl">মাস</div>
+                <input type="number" id="wMonths" min="0" value="0" />
+              </div>
+              <div>
+                <div class="age-sub-lbl" data-i18n="daysLbl">দিন</div>
+                <input type="number" id="wDays" min="0" value="0" />
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wPhone" data-i18n="optPhoneLbl">মোবাইল নম্বর (ঐচ্ছিক)</label>
+            <input type="tel" id="wPhone" maxlength="11" />
+          </div>
+          <div class="field">
+            <label for="wVisit" data-i18n="visitLbl">ধরন</label>
+            <select id="wVisit">
+              <option value="new" data-i18n="visitNew">নতুন রোগী</option>
+              <option value="report" data-i18n="visitReport">রিপোর্ট দেখানো</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="walkinSubmit">ফি গ্রহণ ও কনফার্ম করুন</button>
+        </form>
+
+        <div class="field">
+          <input type="text" id="l1Search" data-i18n-placeholder="searchPlaceholder" placeholder="নাম, সিরিয়াল বা মোবাইল নম্বর দিয়ে খুঁজুন..." />
+        </div>
+        <div class="list-stack" id="l1List"></div>
+      </div>
+
+      <div id="layer2Box" class="panel-card hidden">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="l2Title">লেয়ার ২: সিরিয়াল ও নোটিশ কন্ট্রোল</h2>
+          <span class="badge b-calling" id="l2SerialBadge">--</span>
+        </div>
+
+        <div class="row-btns" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="l2CallNextBtn" type="button" data-i18n="callNextBtn">পরবর্তী রোগী ডাকুন</button>
+          <button class="btn btn-outline" id="l2ToggleOpenBtn" type="button" data-i18n="toggleBookingBtn">বুকিং চালু / বন্ধ</button>
+        </div>
+
+        <div class="field">
+          <label for="l2NoticeInput" data-i18n="noticeInputLbl">নোটিশ আপডেট করুন</label>
+          <textarea id="l2NoticeInput" rows="2" maxlength="250"></textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="l2SaveNoticeBtn" type="button" style="margin-bottom:18px;" data-i18n="saveNoticeBtn">নোটিশ সেভ করুন</button>
+
+        <div style="font-weight:700;margin-bottom:8px;" data-i18n="confirmedQueueHead">কনফার্মড সিরিয়াল কিউ (০–৩০ দিন উপরে)</div>
+        <div class="list-stack" id="l2QueueList" style="margin-bottom:18px;"></div>
+
+        <div style="font-weight:700;margin-bottom:8px;color:var(--danger);" data-i18n="absentQueueHead">অনুপস্থিত রোগী</div>
+        <div class="list-stack" id="l2AbsentList"></div>
+      </div>
+
+      <div id="layer3Box" class="panel-card hidden">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="l3Title">লেয়ার ৩: ডাক্তার চেম্বার ভিউ</h2>
+          <span class="badge b-paid" id="l3StatsBadge">0</span>
+        </div>
+
+        <div class="live-box" style="margin-bottom:14px;">
+          <div class="live-lbl" data-i18n="currentPatientLbl">বর্তমান রোগী</div>
+          <div class="live-num" id="l3CurrentSerial">--</div>
+          <div id="l3CurrentInfo" style="margin-top:6px;font-size:15px;font-weight:600;">--</div>
+        </div>
+
+        <button class="btn btn-primary" id="l3DoneBtn" type="button" style="margin-bottom:18px;" data-i18n="doneBtn">রোগী দেখা শেষ</button>
+
+        <div style="font-weight:700;margin-bottom:8px;" data-i18n="upNextHead">পরবর্তী অপেক্ষমান তালিকা</div>
+        <div class="list-stack" id="l3NextList"></div>
+      </div>
+    </div>
+
+    <div id="adminDataPanel" class="panel-card hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" style="color:var(--danger);" data-i18n="adminPanelTitle">অ্যাডমিন ডাটা ম্যানেজমেন্ট (সার্ভার ডাটা ডিলিট)</h2>
+        <button class="close-btn" id="closeAdminPanelBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
+      </div>
+      <div id="adminMsg" class="msg-box"></div>
+      <div style="display:grid;gap:12px;">
+        <div class="list-row">
+          <div>
+            <strong data-i18n="delTodayTitle">আজকের সব বুকিং ও লক মুছুন</strong>
+            <div style="font-size:13px;color:#475569;" id="adminTodayLabel"></div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="delTodayBtn" type="button" data-i18n="delTodayBtn">আজকের ডাটা ডিলিট</button>
+        </div>
+
+        <div class="list-row">
+          <div style="flex:1 1 200px;">
+            <strong data-i18n="delDateTitle">নির্দিষ্ট তারিখের ডাটা মুছুন</strong>
+            <input type="date" id="adminDateInput" style="margin-top:6px;" />
+          </div>
+          <button class="btn btn-danger-outline btn-sm" id="delByDateBtn" type="button" data-i18n="delDateBtn">তারিখ অনুযায়ী ডিলিট</button>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <strong data-i18n="resetLiveTitle">লাইভ সিরিয়াল ০-তে রিসেট করুন</strong>
+            <div style="font-size:13px;color:#475569;" data-i18n="resetLiveSub">চলমান সিরিয়াল ও অপেক্ষমান সংখ্যা ০ করবে</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="resetLiveBtn" type="button" data-i18n="resetLiveBtn">সিরিয়াল রিসেট</button>
+        </div>
+
+        <div class="list-row nb-row">
+          <div>
+            <strong style="color:var(--danger);" data-i18n="delAllTitle">সম্পূর্ণ সার্ভার ডাটা মুছুন (All Chamber-2 Data)</strong>
+            <div style="font-size:13px;color:#475569;" data-i18n="delAllSub">সব তারিখের বুকিং, কাউন্টার, লক ও নোটিশ স্থায়ীভাবে মুছে যাবে</div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="delAllBtn" type="button" data-i18n="delAllBtn">সব ডাটা ডিলিট</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div data-i18n="footerAddr">মাস্টার ফার্মেসী (চেম্বার-২) • ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া</div>
+      <div class="footer-links">
+        <button class="staff-trigger" id="openStaffModalBtn" type="button" data-i18n="staffLoginLink">স্টাফ লগইন</button>
+        <button class="staff-trigger" id="openAdminAccessBtn" type="button" data-i18n="adminAccessLink">অ্যাডমিন প্যানেল</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-bg hidden" id="bookModal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 class="panel-title" data-i18n="bookFormTitle">অ্যাপয়েন্টমেন্ট / সিরিয়াল বুকিং</h2>
+        <button class="close-btn" id="closeBookModalBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
+      </div>
+
+      <div id="bookModalErr" class="msg-box msg-err"></div>
+
+      <form id="bookForm" autocomplete="off">
+        <div class="field">
+          <label for="pName" data-i18n="nameLbl">রোগী / শিশুর নাম *</label>
+          <input type="text" id="pName" maxlength="50" required />
+        </div>
+
+        <div class="field">
+          <label data-i18n="ageLbl">বয়স (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</label>
+          <div class="age-triple">
+            <div>
+              <div class="age-sub-lbl" data-i18n="yearsLbl">বছর</div>
+              <input type="number" id="ageYears" min="0" value="0" />
+            </div>
+            <div>
+              <div class="age-sub-lbl" data-i18n="monthsLbl">মাস</div>
+              <input type="number" id="ageMonths" min="0" value="0" />
+            </div>
+            <div>
+              <div class="age-sub-lbl" data-i18n="daysLbl">দিন</div>
+              <input type="number" id="ageDays" min="0" value="0" />
+            </div>
+          </div>
+          <div class="newborn-alert" id="newbornAlert" data-i18n="newbornAlert">★ নবজাতক (০–৩০ দিন): প্রথম অগ্রাধিকার পাবে।</div>
+        </div>
+
+        <div class="field">
+          <label for="pPhone" data-i18n="phoneLbl">মোবাইল নম্বর *</label>
+          <input type="tel" id="pPhone" maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX" required />
+        </div>
+
+        <div class="field">
+          <label for="pVisit" data-i18n="visitLbl">ধরন</label>
+          <select id="pVisit">
+            <option value="new" data-i18n="visitNew">নতুন রোগী</option>
+            <option value="report" data-i18n="visitReport">রিপোর্ট দেখানো</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="submitBookBtn" type="submit" style="width:100%;" data-i18n="submitBookBtn">সিরিয়াল নিন</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg hidden" id="findModal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 class="panel-title" data-i18n="findTitle">টিকেট খুঁজুন</h2>
+        <button class="close-btn" id="closeFindModalBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
+      </div>
+      <div id="findModalErr" class="msg-box msg-err"></div>
+      <form id="findForm">
+        <div class="field">
+          <label for="findPhone" data-i18n="findPhoneLbl">বুকিং করা মোবাইল নম্বর</label>
+          <input type="tel" id="findPhone" maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX" required />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;" data-i18n="findBtn">টিকেট বের করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg hidden" id="staffModal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 class="panel-title" style="font-size:16px;" data-i18n="staffLoginTitle">স্টাফ / অ্যাডমিন লগইন</h3>
+        <button class="close-btn" id="closeStaffModalBtn" type="button">✕</button>
+      </div>
+      <div id="staffLoginErr" class="msg-box msg-err"></div>
+      <form id="staffLoginForm">
+        <div class="field">
+          <label for="stEmail" data-i18n="emailLbl">ইমেইল</label>
+          <input type="email" id="stEmail" required />
+        </div>
+        <div class="field">
+          <label for="stPass" data-i18n="passLbl">পাসওয়ার্ড</label>
+          <input type="password" id="stPass" required />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;" data-i18n="loginBtn">লগইন</button>
+      </form>
+    </div>
+  </div>
+
+  <canvas id="pngCanvas" width="760" height="440" class="hidden"></canvas>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      remove,
+      onValue,
+      runTransaction,
+      push
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGjR1UOZTWfdOAu6dm0JdjnkUmV8xciGI",
+      authDomain: "master-pharmacy-58ce9.firebaseapp.com",
+      databaseURL: "https://master-pharmacy-58ce9-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "master-pharmacy-58ce9",
+      storageBucket: "master-pharmacy-58ce9.firebasestorage.app",
+      messagingSenderId: "271484445672",
+      appId: "1:271484445672:web:a41bcd9c5cbb595e00ba5d"
+    };
+
+    const STAFF_UIDS = {
+      FEE_DESK: "bH2YnnevvmbRTuabi9PiiI2ST3n1",
+      SERIAL_CTRL: "aeTVRdwSmxTv2U7vlhQ0fXBwUYs1",
+      DOCTOR: "5a0EskAlNnfVcLgbm0KFYcRoyC92"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const TEXT = {
+      bn: {
+        pageTitle: "মাস্টার ফার্মেসী",
+        offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
+        brandName: "মাস্টার ফার্মেসী",
+        chamberSub: "চেম্বার-২ • ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর",
+        logout: "লগআউট",
+        docName: "ডা. মোহাম্মদ হেলাল উদ্দিন",
+        docRole: "শিশু রোগ বিশেষজ্ঞ • মাস্টার ফার্মেসী (প্রোঃ মোঃ বেলায়েত হোসেন)",
+        address: "ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া",
+        chamberBadge: "চেম্বার-২ • মাস্টার ফার্মেসী",
+        serialLbl: "সিরিয়ালের জন্য:",
+        helplineNum: "০১৭২০-২৩৪৩২২",
+        runningSerialLbl: "বর্তমান চলমান সিরিয়াল",
+        waitingLbl: "অপেক্ষমান রোগী",
+        noticeTitle: "নোটিশ",
+        openBookBtn: "সিরিয়াল বুক করুন",
+        openFindBtn: "টিকেট দেখুন",
+        bookFormTitle: "অ্যাপয়েন্টমেন্ট / সিরিয়াল বুকিং",
+        closeBtn: "✕ বন্ধ করুন",
+        nameLbl: "রোগী / শিশুর নাম *",
+        ageLbl: "বয়স (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)",
+        ageSimpleLbl: "বয়স",
+        yearsLbl: "বছর",
+        monthsLbl: "মাস",
+        daysLbl: "দিন",
+        newbornAlert: "★ নবজাতক (০–৩০ দিন): প্রথম অগ্রাধিকার পাবে।",
+        phoneLbl: "মোবাইল নম্বর *",
+        optPhoneLbl: "মোবাইল নম্বর (ঐচ্ছিক)",
+        visitLbl: "ধরন",
+        visitNew: "নতুন রোগী",
+        visitReport: "রিপোর্ট দেখানো",
+        submitBookBtn: "সিরিয়াল নিন",
+        ticketTitle: "আপনার ডিজিটাল সিরিয়াল টিকেট",
+        deviceLockedTag: "এই ডিভাইসে সংরক্ষিত",
+        serialNoLbl: "সিরিয়াল নম্বর",
+        pinLbl: "পিন কোড",
+        nbBadge: "★ নবজাতক অগ্রাধিকার (০–৩০ দিন)",
+        tkNameLbl: "নাম",
+        tkAgeLbl: "বয়স",
+        tkPhoneLbl: "মোবাইল",
+        tkDateLbl: "তারিখ",
+        tkTypeLbl: "ধরন",
+        tkStatusLbl: "অবস্থা",
+        savePngBtn: "টিকেট ডাউনলোড (PNG)",
+        findTitle: "টিকেট খুঁজুন",
+        findPhoneLbl: "বুকিং করা মোবাইল নম্বর",
+        findBtn: "টিকেট বের করুন",
+        l1Title: "লেয়ার ১: ফি ও কনফার্মেশন ডেস্ক",
+        walkinHead: "নতুন কাউন্টার / ফোনহীন রোগী এন্ট্রি",
+        walkinSubmit: "ফি গ্রহণ ও কনফার্ম করুন",
+        searchPlaceholder: "নাম, সিরিয়াল বা মোবাইল নম্বর দিয়ে খুঁজুন...",
+        l2Title: "লেয়ার ২: সিরিয়াল ও নোটিশ কন্ট্রোল",
+        callNextBtn: "পরবর্তী রোগী ডাকুন",
+        toggleBookingBtn: "বুকিং চালু / বন্ধ",
+        noticeInputLbl: "নোটিশ আপডেট করুন",
+        saveNoticeBtn: "নোটিশ সেভ করুন",
+        confirmedQueueHead: "কনফার্মড সিরিয়াল কিউ (০–৩০ দিন উপরে)",
+        absentQueueHead: "অনুপস্থিত রোগী",
+        l3Title: "লেয়ার ৩: ডাক্তার চেম্বার ভিউ",
+        currentPatientLbl: "বর্তমান রোগী",
+        doneBtn: "রোগী দেখা শেষ",
+        upNextHead: "পরবর্তী অপেক্ষমান তালিকা",
+        adminPanelTitle: "অ্যাডমিন ডাটা ম্যানেজমেন্ট (সার্ভার ডাটা ডিলিট)",
+        delTodayTitle: "আজকের সব বুকিং ও লক মুছুন",
+        delTodayBtn: "আজকের ডাটা ডিলিট",
+        delDateTitle: "নির্দিষ্ট তারিখের ডাটা মুছুন",
+        delDateBtn: "তারিখ অনুযায়ী ডিলিট",
+        resetLiveTitle: "লাইভ সিরিয়াল ০-তে রিসেট করুন",
+        resetLiveSub: "চলমান সিরিয়াল ও অপেক্ষমান সংখ্যা ০ করবে",
+        resetLiveBtn: "সিরিয়াল রিসেট",
+        delAllTitle: "সম্পূর্ণ সার্ভার ডাটা মুছুন",
+        delAllSub: "সব তারিখের বুকিং, কাউন্টার, লক ও নোটিশ স্থায়ীভাবে মুছে যাবে",
+        delAllBtn: "সব ডাটা ডিলিট",
+        footerAddr: "মাস্টার ফার্মেসী (চেম্বার-২) • ছয়ফুল্লাকান্দি বাজার, বাঞ্ছারামপুর, ব্রাহ্মণবাড়িয়া",
+        staffLoginLink: "স্টাফ লগইন",
+        adminAccessLink: "অ্যাডমিন প্যানেল",
+        staffLoginTitle: "স্টাফ / অ্যাডমিন লগইন",
+        emailLbl: "ইমেইল",
+        passLbl: "পাসওয়ার্ড",
+        loginBtn: "লগইন",
+        noInternetErr: "ইন্টারনেট সংযোগ নেই। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+        invalidPhoneErr: "সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।",
+        bookingClosedErr: "এই মুহূর্তে অনলাইন সিরিয়াল বুকিং বন্ধ আছে।",
+        alreadyDeviceErr: "এই ডিভাইস থেকে আজ ইতিমধ্যে একটি সিরিয়াল নেওয়া হয়েছে।",
+        alreadyPhoneErr: "এই মোবাইল নম্বর থেকে আজ ইতিমধ্যে সিরিয়াল নেওয়া হয়েছে।",
+        bookedOkMsg: "সিরিয়াল সফলভাবে নিশ্চিত হয়েছে।",
+        notFoundErr: "আজকের তারিখে এই নম্বরে কোনো টিকেট পাওয়া যায়নি।",
+        loginFailErr: "ইমেইল বা পাসওয়ার্ড সঠিক নয়।",
+        noPatientChamber: "চেম্বারে কোনো রোগী নেই"
+      },
+      en: {
+        pageTitle: "Master Pharmacy",
+        offlineBanner: "No internet connection! Please check your network.",
+        brandName: "Master Pharmacy",
+        chamberSub: "Chamber-2 • Chhayfullakandi Bazar, Bancharampur",
+        logout: "Logout",
+        docName: "Dr. Mohammad Helal Uddin",
+        docRole: "Child Specialist • Master Pharmacy (Prop: Md. Belayet Hossain)",
+        address: "Chhayfullakandi Bazar, Bancharampur, Brahmanbaria",
+        chamberBadge: "Chamber-2 • Master Pharmacy",
+        serialLbl: "For Serial:",
+        helplineNum: "01720-234322",
+        runningSerialLbl: "Running Serial",
+        waitingLbl: "Waiting Patients",
+        noticeTitle: "Notice",
+        openBookBtn: "Book Serial",
+        openFindBtn: "Find Ticket",
+        bookFormTitle: "Book Appointment / Serial",
+        closeBtn: "✕ Close",
+        nameLbl: "Patient / Child Name *",
+        ageLbl: "Age (0–30 Days Newborn gets first priority)",
+        ageSimpleLbl: "Age",
+        yearsLbl: "Years",
+        monthsLbl: "Months",
+        daysLbl: "Days",
+        newbornAlert: "★ Newborn (0–30 Days): Automatically gets first priority.",
+        phoneLbl: "Mobile Number *",
+        optPhoneLbl: "Mobile Number (Optional)",
+        visitLbl: "Visit Type",
+        visitNew: "New Patient",
+        visitReport: "Report Show",
+        submitBookBtn: "Get Serial",
+        ticketTitle: "Your Digital Serial Ticket",
+        deviceLockedTag: "Saved on This Device",
+        serialNoLbl: "Serial Number",
+        pinLbl: "PIN Code",
+        nbBadge: "★ NEWBORN PRIORITY (0–30 DAYS)",
+        tkNameLbl: "Name",
+        tkAgeLbl: "Age",
+        tkPhoneLbl: "Mobile",
+        tkDateLbl: "Date",
+        tkTypeLbl: "Type",
+        tkStatusLbl: "Status",
+        savePngBtn: "Download Ticket (PNG)",
+        findTitle: "Find Ticket",
+        findPhoneLbl: "Booked Mobile Number",
+        findBtn: "Find Ticket",
+        l1Title: "Layer 1: Fee & Confirmation Desk",
+        walkinHead: "Counter / Walk-In Patient Entry",
+        walkinSubmit: "Collect Fee & Confirm",
+        searchPlaceholder: "Search by name, serial, or mobile...",
+        l2Title: "Layer 2: Serial & Notice Control",
+        callNextBtn: "Call Next Patient",
+        toggleBookingBtn: "Toggle Booking Open/Close",
+        noticeInputLbl: "Update Live Notice",
+        saveNoticeBtn: "Save Notice",
+        confirmedQueueHead: "Confirmed Serial Queue (0–30 Days First)",
+        absentQueueHead: "Absent Patients",
+        l3Title: "Layer 3: Doctor Chamber View",
+        currentPatientLbl: "Current Patient",
+        doneBtn: "Complete Consultation",
+        upNextHead: "Up Next Queue",
+        adminPanelTitle: "Admin Data Management (Delete Server Data)",
+        delTodayTitle: "Delete Today's Bookings & Locks",
+        delTodayBtn: "Delete Today",
+        delDateTitle: "Delete Data by Specific Date",
+        delDateBtn: "Delete Date",
+        resetLiveTitle: "Reset Live Serial to 0",
+        resetLiveSub: "Sets running serial and waiting count to 0",
+        resetLiveBtn: "Reset Serial",
+        delAllTitle: "Delete All Server Data",
+        delAllSub: "Permanently deletes all bookings, counters, locks, and notices",
+        delAllBtn: "Delete All Data",
+        footerAddr: "Master Pharmacy (Chamber-2) • Chhayfullakandi Bazar, Bancharampur, Brahmanbaria",
+        staffLoginLink: "Staff Login",
+        adminAccessLink: "Admin Panel",
+        staffLoginTitle: "Staff / Admin Login",
+        emailLbl: "Email",
+        passLbl: "Password",
+        loginBtn: "Login",
+        noInternetErr: "No internet connection. Please connect and try again.",
+        invalidPhoneErr: "Enter a valid 11-digit mobile number (01XXXXXXXXX).",
+        bookingClosedErr: "Online serial booking is currently closed.",
+        alreadyDeviceErr: "A serial has already been booked from this device today.",
+        alreadyPhoneErr: "A serial has already been booked with this phone number today.",
+        bookedOkMsg: "Serial booked successfully.",
+        notFoundErr: "No ticket found today for this mobile number.",
+        loginFailErr: "Invalid email or password.",
+        noPatientChamber: "No patient in chamber"
+      }
+    };
+
+    let lang = "bn";
+    let activeTicket = null;
+    let ticketWatcher = null;
+    let liveInfo = { currentSerial: 0, prioritySerial: 0, notice: "", bookingOpen: true, waitingCount: 0 };
+    let bookingsMap = {};
+    let staffListener = null;
+    let openAdminAfterLogin = false;
+    let isConnected = navigator.onLine;
+
+    function getBdDate() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const bd = new Date(utc + 6 * 3600000);
+      return `${bd.getFullYear()}-${String(bd.getMonth() + 1).padStart(2, "0")}-${String(bd.getDate()).padStart(2, "0")}`;
+    }
+
+    const TODAY = getBdDate();
+    document.getElementById("adminTodayLabel").textContent = TODAY;
+    document.getElementById("adminDateInput").value = TODAY;
+
+    document.getElementById("bannerImg").addEventListener("error", () => {
+      document.getElementById("bannerImg").classList.add("hidden");
+      document.getElementById("bannerFallback").classList.remove("hidden");
+    });
+
+    function updateConnectionUI(online) {
+      isConnected = online;
+      document.getElementById("offlineBar").classList.toggle("show", !online);
+    }
+
+    window.addEventListener("online", () => updateConnectionUI(true));
+    window.addEventListener("offline", () => updateConnectionUI(false));
+    onValue(ref(db, ".info/connected"), (snap) => {
+      updateConnectionUI(Boolean(snap.val()) && navigator.onLine);
+    });
+
+    function applyDeviceClass() {
+      const isDesktop = window.innerWidth >= 768 && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      document.body.classList.toggle("is-desktop", isDesktop);
+      document.body.classList.toggle("is-mobile", !isDesktop);
+    }
+    applyDeviceClass();
+    window.addEventListener("resize", applyDeviceClass);
+
+    function formatErrorText(err) {
+      if (!navigator.onLine || !isConnected) return TEXT[lang].noInternetErr;
+      const code = err && err.code ? String(err.code) : "";
+      if (code.includes("network-request-failed")) return TEXT[lang].noInternetErr;
+      if (code.includes("PERMISSION_DENIED") || code.includes("permission-denied")) {
+        return lang === "bn"
+          ? "সার্ভার অনুমতি প্রত্যাখ্যান করেছে (Database Rules বা ডুপ্লিকেট লক)।"
+          : "Server permission denied (Database Rules or duplicate lock).";
+      }
+      return lang === "bn"
+        ? `কাজটি সম্পন্ন হয়নি (${err && err.message ? err.message : "Error"})।`
+        : `Action failed (${err && err.message ? err.message : "Error"}).`;
+    }
+
+    function setLanguage(nextLang) {
+      lang = nextLang;
+      document.documentElement.lang = nextLang;
+      document.title = TEXT[nextLang].pageTitle;
+      document.getElementById("langBtn").textContent = nextLang === "bn" ? "English" : "বাংলা";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (TEXT[nextLang][k]) el.textContent = TEXT[nextLang][k];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (TEXT[nextLang][k]) el.setAttribute("placeholder", TEXT[nextLang][k]);
+      });
+      renderPublicLive();
+      if (activeTicket) renderTicketView(activeTicket);
+      if (auth.currentUser && Object.values(STAFF_UIDS).includes(auth.currentUser.uid)) {
+        renderStaffPanels(auth.currentUser.uid);
+      }
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      setLanguage(lang === "bn" ? "en" : "bn");
+    });
+
+    async function computeDeviceFootprint() {
+      let canvasSig = "";
+      try {
+        const c = document.createElement("canvas");
+        const ctx = c.getContext("2d");
+        ctx.textBaseline = "top";
+        ctx.font = "14px Arial";
+        ctx.fillText("MP-CH2-FP", 2, 2);
+        canvasSig = c.toDataURL().slice(-40);
+      } catch (_) {}
+      const raw = [
+        navigator.platform || "",
+        navigator.hardwareConcurrency || "",
+        navigator.maxTouchPoints || "",
+        screen.width + "x" + screen.height + "x" + screen.colorDepth,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        canvasSig
+      ].join("|");
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 28);
+    }
+
+    function showPublicMsg(text, isError = true) {
+      const box = document.getElementById("publicMsg");
+      box.textContent = text;
+      box.className = `msg-box show ${isError ? "msg-err" : "msg-ok"}`;
+    }
+
+    function hidePublicMsg() {
+      document.getElementById("publicMsg").className = "msg-box";
+    }
+
+    function lockDeviceBookingUI(ticket) {
+      activeTicket = ticket;
+      localStorage.setItem(`mp_t_${TODAY}`, JSON.stringify(ticket));
+      document.getElementById("openBookBtn").classList.add("hidden");
+      document.getElementById("ticketSection").classList.remove("hidden");
+      renderTicketView(ticket);
+      watchTicket(ticket.id);
+    }
+
+    function unlockDeviceBookingUI() {
+      activeTicket = null;
+      localStorage.removeItem(`mp_t_${TODAY}`);
+      document.getElementById("openBookBtn").classList.remove("hidden");
+      document.getElementById("ticketSection").classList.add("hidden");
+    }
+
+    document.getElementById("openBookBtn").addEventListener("click", () => {
+      hidePublicMsg();
+      if (!navigator.onLine) {
+        showPublicMsg(TEXT[lang].noInternetErr, true);
+        return;
+      }
+      if (activeTicket) {
+        showPublicMsg(TEXT[lang].alreadyDeviceErr, true);
+        return;
+      }
+      document.getElementById("bookModalErr").classList.remove("show");
+      document.getElementById("bookModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeBookModalBtn").addEventListener("click", () => {
+      document.getElementById("bookModal").classList.add("hidden");
+    });
+
+    document.getElementById("openFindBtn").addEventListener("click", () => {
+      hidePublicMsg();
+      document.getElementById("findModalErr").classList.remove("show");
+      document.getElementById("findModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeFindModalBtn").addEventListener("click", () => {
+      document.getElementById("findModal").classList.add("hidden");
+    });
+
+    function isNewbornAge(years, months, days) {
+      return Number(years) === 0 && Number(months) === 0 && Number(days) >= 0 && Number(days) <= 30;
+    }
+
+    function formatAgeText(years, months, days) {
+      const y = Number(years) || 0;
+      const m = Number(months) || 0;
+      const d = Number(days) || 0;
+      const parts = [];
+      if (lang === "bn") {
+        if (y > 0) parts.push(`${y} বছর`);
+        if (m > 0) parts.push(`${m} মাস`);
+        if (d > 0 || parts.length === 0) parts.push(`${d} দিন`);
+      } else {
+        if (y > 0) parts.push(`${y} ${y === 1 ? "Year" : "Years"}`);
+        if (m > 0) parts.push(`${m} ${m === 1 ? "Month" : "Months"}`);
+        if (d > 0 || parts.length === 0) parts.push(`${d} ${d === 1 ? "Day" : "Days"}`);
+      }
+      return parts.join(" ");
+    }
+
+    function refreshNewbornHint() {
+      const y = document.getElementById("ageYears").value;
+      const m = document.getElementById("ageMonths").value;
+      const d = document.getElementById("ageDays").value;
+      document.getElementById("newbornAlert").classList.toggle("show", isNewbornAge(y, m, d));
+    }
+    ["ageYears", "ageMonths", "ageDays"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", refreshNewbornHint);
+    });
+
+    function renderPublicLive() {
+      const mainNum = (liveInfo.prioritySerial && liveInfo.prioritySerial > 0)
+        ? liveInfo.prioritySerial
+        : liveInfo.currentSerial;
+      document.getElementById("runningSerialVal").textContent = mainNum > 0 ? `#${mainNum}` : "--";
+      document.getElementById("waitingVal").textContent = liveInfo.waitingCount || 0;
+      document.getElementById("noticeVal").textContent =
+        liveInfo.notice || (lang === "bn" ? "সর্বশেষ নোটিশ এখানে দেখানো হবে।" : "Latest chamber notice appears here.");
+      document.getElementById("submitBookBtn").disabled = liveInfo.bookingOpen === false;
+    }
+
+    onValue(ref(db, "chamber2/live"), (snap) => {
+      const v = snap.val() || {};
+      liveInfo = {
+        currentSerial: v.currentSerial || 0,
+        prioritySerial: v.prioritySerial || 0,
+        notice: v.notice || "",
+        bookingOpen: v.bookingOpen !== false,
+        waitingCount: v.waitingCount || 0
+      };
+      renderPublicLive();
+      document.getElementById("l2SerialBadge").textContent = `Serial: ${liveInfo.currentSerial > 0 ? "#" + liveInfo.currentSerial : "--"}`;
+      if (document.activeElement !== document.getElementById("l2NoticeInput")) {
+        document.getElementById("l2NoticeInput").value = liveInfo.notice;
+      }
+    });
+
+    function statusBadgeHtml(t) {
+      if (t.status === "done") return `<span class="badge b-done">${lang === "bn" ? "সম্পন্ন" : "Completed"}</span>`;
+      if (t.status === "calling") return `<span class="badge b-calling">${lang === "bn" ? "ডাকা হচ্ছে" : "Calling"}</span>`;
+      if (t.status === "absent") return `<span class="badge b-absent">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</span>`;
+      if (t.payment === "paid") return `<span class="badge b-paid">${lang === "bn" ? "কনফার্মড (অপেক্ষমান)" : "Confirmed"}</span>`;
+      return `<span class="badge b-pending">${lang === "bn" ? "ফি বাকি" : "Pending Fee"}</span>`;
+    }
+
+    function renderTicketView(t) {
+      document.getElementById("tkSerial").textContent = `#${t.serial}`;
+      document.getElementById("tkPin").textContent = t.pin;
+      document.getElementById("tkName").textContent = t.name;
+      document.getElementById("tkAge").textContent = formatAgeText(t.ageYears, t.ageMonths, t.ageDays);
+      document.getElementById("tkPhone").textContent = t.phone;
+      document.getElementById("tkDate").textContent = TODAY;
+      document.getElementById("tkType").textContent = t.visitType === "report"
+        ? (lang === "bn" ? "রিপোর্ট দেখানো" : "Report Show")
+        : (lang === "bn" ? "নতুন রোগী" : "New Patient");
+      document.getElementById("tkNewbornBadge").classList.toggle("hidden", !t.isNewborn);
+      document.getElementById("tkStatus").innerHTML = statusBadgeHtml(t);
+    }
+
+    function watchTicket(bookingId) {
+      if (ticketWatcher) ticketWatcher();
+      ticketWatcher = onValue(ref(db, `chamber2/bookings/${TODAY}/${bookingId}`), (snap) => {
+        if (snap.exists()) {
+          const updated = { id: bookingId, ...snap.val() };
+          activeTicket = updated;
+          localStorage.setItem(`mp_t_${TODAY}`, JSON.stringify(updated));
+          renderTicketView(updated);
+        } else {
+          unlockDeviceBookingUI();
+        }
+      });
+    }
+
+    async function restoreByFootprintOrStorage() {
+      const cached = localStorage.getItem(`mp_t_${TODAY}`);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.id) {
+            lockDeviceBookingUI(parsed);
+          }
+        } catch (_) {}
+      }
+
+      if (!navigator.onLine) return;
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+        const fp = await computeDeviceFootprint();
+        const fpSnap = await get(ref(db, `chamber2/locks/${TODAY}/devices/${fp}`));
+        if (fpSnap.exists()) {
+          const bId = fpSnap.val();
+          const bSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${bId}`));
+          if (bSnap.exists()) {
+            lockDeviceBookingUI({ id: bId, ...bSnap.val() });
+          }
+        } else if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.id) {
+            const checkSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${parsed.id}`));
+            if (!checkSnap.exists()) {
+              unlockDeviceBookingUI();
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    restoreByFootprintOrStorage();
+
+    document.getElementById("bookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("bookModalErr");
+      errBox.classList.remove("show");
+
+      if (!navigator.onLine) {
+        errBox.textContent = TEXT[lang].noInternetErr;
+        errBox.classList.add("show");
+        return;
+      }
+
+      if (liveInfo.bookingOpen === false) {
+        errBox.textContent = TEXT[lang].bookingClosedErr;
+        errBox.classList.add("show");
+        return;
+      }
+
+      const name = document.getElementById("pName").value.trim();
+      const ageYears = Math.max(0, Number(document.getElementById("ageYears").value) || 0);
+      const ageMonths = Math.max(0, Number(document.getElementById("ageMonths").value) || 0);
+      const ageDays = Math.max(0, Number(document.getElementById("ageDays").value) || 0);
+      const phone = document.getElementById("pPhone").value.trim();
+      const visitType = document.getElementById("pVisit").value;
+
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        errBox.textContent = TEXT[lang].invalidPhoneErr;
+        errBox.classList.add("show");
+        return;
+      }
+
+      const btn = document.getElementById("submitBookBtn");
+      btn.disabled = true;
+
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        const fp = await computeDeviceFootprint();
+        const deviceLockRef = ref(db, `chamber2/locks/${TODAY}/devices/${fp}`);
+        const phoneLockRef = ref(db, `chamber2/locks/${TODAY}/phones/${phone}`);
+
+        const [dSnap, pSnap] = await Promise.all([get(deviceLockRef), get(phoneLockRef)]);
+
+        if (dSnap.exists()) {
+          const existingId = dSnap.val();
+          const bSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${existingId}`));
+          document.getElementById("bookModal").classList.add("hidden");
+          if (bSnap.exists()) {
+            lockDeviceBookingUI({ id: existingId, ...bSnap.val() });
+          }
+          showPublicMsg(TEXT[lang].alreadyDeviceErr, true);
+          return;
+        }
+
+        if (pSnap.exists()) {
+          const existingId = pSnap.val();
+          const bSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${existingId}`));
+          document.getElementById("bookModal").classList.add("hidden");
+          if (bSnap.exists()) {
+            lockDeviceBookingUI({ id: existingId, ...bSnap.val() });
+          }
+          showPublicMsg(TEXT[lang].alreadyPhoneErr, true);
+          return;
+        }
+
+        const counterRef = ref(db, `chamber2/counters/${TODAY}`);
+        const tx = await runTransaction(counterRef, (curr) => (curr || 0) + 1);
+        const serial = tx.snapshot.val();
+        const pin = String(Math.floor(1000 + Math.random() * 9000));
+        const isNewborn = isNewbornAge(ageYears, ageMonths, ageDays);
+
+        const newBookingRef = push(ref(db, `chamber2/bookings/${TODAY}`));
+        const bookingId = newBookingRef.key;
+
+        const record = {
+          serial,
+          name,
+          ageVal: ageYears > 0 ? ageYears : (ageMonths > 0 ? ageMonths : ageDays),
+          ageUnit: ageYears > 0 ? "years" : (ageMonths > 0 ? "months" : "days"),
+          ageYears,
+          ageMonths,
+          ageDays,
+          isNewborn,
+          phone,
+          visitType,
+          pin,
+          payment: "pending",
+          status: "waiting",
+          createdAt: Date.now()
+        };
+
+        await set(newBookingRef, record);
+        await Promise.all([
+          set(deviceLockRef, bookingId),
+          set(phoneLockRef, bookingId),
+          set(ref(db, `chamber2/ticketLookup/${TODAY}/${phone}`), { bookingId, pin })
+        ]);
+
+        document.getElementById("bookModal").classList.add("hidden");
+        lockDeviceBookingUI({ id: bookingId, ...record });
+        showPublicMsg(TEXT[lang].bookedOkMsg, false);
+      } catch (err) {
+        errBox.textContent = formatErrorText(err);
+        errBox.classList.add("show");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("findForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("findModalErr");
+      errBox.classList.remove("show");
+
+      if (!navigator.onLine) {
+        errBox.textContent = TEXT[lang].noInternetErr;
+        errBox.classList.add("show");
+        return;
+      }
+
+      const phone = document.getElementById("findPhone").value.trim();
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        errBox.textContent = TEXT[lang].invalidPhoneErr;
+        errBox.classList.add("show");
+        return;
+      }
+
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+        const snap = await get(ref(db, `chamber2/ticketLookup/${TODAY}/${phone}`));
+        if (!snap.exists()) {
+          errBox.textContent = TEXT[lang].notFoundErr;
+          errBox.classList.add("show");
+          return;
+        }
+        const { bookingId } = snap.val();
+        const bSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${bookingId}`));
+        if (bSnap.exists()) {
+          document.getElementById("findModal").classList.add("hidden");
+          document.getElementById("ticketSection").classList.remove("hidden");
+          renderTicketView({ id: bookingId, ...bSnap.val() });
+          watchTicket(bookingId);
+        }
+      } catch (err) {
+        errBox.textContent = formatErrorText(err);
+        errBox.classList.add("show");
+      }
+    });
+
+    document.getElementById("savePngBtn").addEventListener("click", () => {
+      if (!activeTicket) return;
+      const c = document.getElementById("pngCanvas");
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 760, 440);
+
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, 732, 412);
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("MASTER PHARMACY (CHAMBER-2)", 36, 58);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "19px sans-serif";
+      ctx.fillText("Dr. Mohammad Helal Uddin (Child Specialist)", 36, 90);
+      ctx.fillText("Chhayfullakandi Bazar, Bancharampur | 01720-234322", 36, 118);
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "bold 78px sans-serif";
+      ctx.fillText(`#${activeTicket.serial}`, 36, 215);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(`PIN: ${activeTicket.pin}`, 565, 195);
+
+      if (activeTicket.isNewborn) {
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(36, 236, 330, 34);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText("NEWBORN PRIORITY (0-30 DAYS)", 48, 259);
+      }
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "21px sans-serif";
+      ctx.fillText(`Patient: ${activeTicket.name}`, 36, 315);
+      ctx.fillText(`Age: ${formatAgeText(activeTicket.ageYears, activeTicket.ageMonths, activeTicket.ageDays)}`, 36, 348);
+      ctx.fillText(`Phone: ${activeTicket.phone}`, 410, 315);
+      ctx.fillText(`Date: ${TODAY}`, 410, 348);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "15px sans-serif";
+      ctx.fillText("Show this digital ticket & PIN at Master Pharmacy counter.", 36, 398);
+
+      const a = document.createElement("a");
+      a.download = `MasterPharmacy_Serial_${activeTicket.serial}_${TODAY}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+    });
+
+    const staffModal = document.getElementById("staffModal");
+    document.getElementById("openStaffModalBtn").addEventListener("click", () => {
+      openAdminAfterLogin = false;
+      document.getElementById("staffLoginErr").classList.remove("show");
+      staffModal.classList.remove("hidden");
+    });
+
+    document.getElementById("openAdminAccessBtn").addEventListener("click", () => {
+      const uid = auth.currentUser ? auth.currentUser.uid : null;
+      if (uid && Object.values(STAFF_UIDS).includes(uid)) {
+        document.getElementById("adminDataPanel").classList.remove("hidden");
+        document.getElementById("adminDataPanel").scrollIntoView({ behavior: "smooth" });
+      } else {
+        openAdminAfterLogin = true;
+        document.getElementById("staffLoginErr").classList.remove("show");
+        staffModal.classList.remove("hidden");
+      }
+    });
+
+    if (window.location.hash === "#admin") {
+      openAdminAfterLogin = true;
+      staffModal.classList.remove("hidden");
+    }
+
+    document.getElementById("closeStaffModalBtn").addEventListener("click", () => staffModal.classList.add("hidden"));
+    document.getElementById("closeAdminPanelBtn").addEventListener("click", () => {
+      document.getElementById("adminDataPanel").classList.add("hidden");
+    });
+
+    document.getElementById("staffLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("staffLoginErr");
+      err.classList.remove("show");
+      if (!navigator.onLine) {
+        err.textContent = TEXT[lang].noInternetErr;
+        err.classList.add("show");
+        return;
+      }
+      const email = document.getElementById("stEmail").value.trim();
+      const pass = document.getElementById("stPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        staffModal.classList.add("hidden");
+        document.getElementById("staffLoginForm").reset();
+      } catch (error) {
+        err.textContent = formatErrorText(error);
+        err.classList.add("show");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (staffListener) {
+        staffListener();
+        staffListener = null;
+      }
+      bookingsMap = {};
+      openAdminAfterLogin = false;
+      document.getElementById("adminDataPanel").classList.add("hidden");
+      await signOut(auth);
+      restoreByFootprintOrStorage();
+    });
+
+    function showAdminMsg(txt, isErr = false) {
+      const box = document.getElementById("adminMsg");
+      box.textContent = txt;
+      box.className = `msg-box show ${isErr ? "msg-err" : "msg-ok"}`;
+    }
+
+    document.getElementById("delTodayBtn").addEventListener("click", async () => {
+      const ok = confirm(lang === "bn" ? `আজকের (${TODAY}) সব বুকিং ও ডিভাইস লক মুছে ফেলবেন?` : `Delete all bookings and locks for ${TODAY}?`);
+      if (!ok) return;
+      try {
+        await Promise.all([
+          remove(ref(db, `chamber2/bookings/${TODAY}`)),
+          remove(ref(db, `chamber2/locks/${TODAY}`)),
+          remove(ref(db, `chamber2/counters/${TODAY}`)),
+          remove(ref(db, `chamber2/ticketLookup/${TODAY}`)),
+          update(ref(db, "chamber2/live"), { currentSerial: 0, prioritySerial: 0, waitingCount: 0 })
+        ]);
+        unlockDeviceBookingUI();
+        showAdminMsg(lang === "bn" ? "আজকের সব ডাটা সফলভাবে মুছে ফেলা হয়েছে।" : "Today's data deleted successfully.");
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
+    document.getElementById("delByDateBtn").addEventListener("click", async () => {
+      const targetDate = document.getElementById("adminDateInput").value;
+      if (!targetDate) return;
+      const ok = confirm(lang === "bn" ? `${targetDate} তারিখের সব ডাটা মুছে ফেলবেন?` : `Delete all data for ${targetDate}?`);
+      if (!ok) return;
+      try {
+        await Promise.all([
+          remove(ref(db, `chamber2/bookings/${targetDate}`)),
+          remove(ref(db, `chamber2/locks/${targetDate}`)),
+          remove(ref(db, `chamber2/counters/${targetDate}`)),
+          remove(ref(db, `chamber2/ticketLookup/${targetDate}`))
+        ]);
+        if (targetDate === TODAY) unlockDeviceBookingUI();
+        showAdminMsg(lang === "bn" ? `${targetDate} তারিখের ডাটা মুছে ফেলা হয়েছে।` : `Data for ${targetDate} deleted.`);
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
+    document.getElementById("resetLiveBtn").addEventListener("click", async () => {
+      try {
+        await update(ref(db, "chamber2/live"), { currentSerial: 0, prioritySerial: 0, waitingCount: 0 });
+        showAdminMsg(lang === "bn" ? "লাইভ সিরিয়াল ০-তে রিসেট হয়েছে।" : "Live serial reset to 0.");
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
+    document.getElementById("delAllBtn").addEventListener("click", async () => {
+      const ok = confirm(lang === "bn" ? "সতর্কতা: সম্পূর্ণ সার্ভারের সব ডাটা স্থায়ীভাবে মুছে যাবে! নিশ্চিত?" : "WARNING: Delete ALL Chamber-2 server data permanently?");
+      if (!ok) return;
+      try {
+        await remove(ref(db, "chamber2"));
+        unlockDeviceBookingUI();
+        showAdminMsg(lang === "bn" ? "সার্ভারের সম্পূর্ণ ডাটা মুছে ফেলা হয়েছে।" : "All server data permanently deleted.");
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
+    function listSorted() {
+      return Object.entries(bookingsMap).map(([id, v]) => ({ id, ...v })).sort((a, b) => a.serial - b.serial);
+    }
+
+    function queueOrdered(list) {
+      const waiting = list.filter((x) => x.payment === "paid" && x.status === "waiting");
+      return [...waiting.filter((x) => x.isNewborn), ...waiting.filter((x) => !x.isNewborn)];
+    }
+
+    async function updateWaitingTotal() {
+      const waiting = listSorted().filter((x) => x.payment === "paid" && x.status === "waiting").length;
+      await update(ref(db, "chamber2/live"), { waitingCount: waiting });
+    }
+
+    function renderStaffPanels(uid) {
+      const all = listSorted();
+      const paidTotal = all.filter((x) => x.payment === "paid").length;
+      const doneTotal = all.filter((x) => x.status === "done").length;
+      const queue = queueOrdered(all);
+
+      if (uid === STAFF_UIDS.FEE_DESK) {
+        document.getElementById("l1PaidBadge").textContent = `${lang === "bn" ? "পরিশোধিত" : "Paid"}: ${paidTotal}`;
+        const q = document.getElementById("l1Search").value.trim().toLowerCase();
+        const rows = all.filter((item) =>
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          String(item.serial).includes(q) ||
+          (item.phone && item.phone.includes(q))
+        );
+
+        document.getElementById("l1List").innerHTML = rows.map((item) => `
+          <div class="list-row ${item.isNewborn ? "nb-row" : ""}">
+            <div>
+              <strong>#${item.serial} — ${item.name}</strong>
+              ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "০–৩০ দিন" : "0–30d"}</span>` : ""}
+              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • ${lang === "bn" ? "ফোন" : "Phone"}: ${item.phone} • PIN: <strong>${item.pin}</strong></div>
+            </div>
+            <div class="row-btns">
+              ${item.payment === "pending"
+                ? `<button class="btn btn-primary btn-sm" data-op="pay" data-id="${item.id}">${lang === "bn" ? "ফি কনফার্ম" : "Confirm Paid"}</button>`
+                : `<span class="badge b-paid">${lang === "bn" ? "পরিশোধিত" : "Paid"}</span>`}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (uid === STAFF_UIDS.SERIAL_CTRL) {
+        const absents = all.filter((x) => x.status === "absent");
+        document.getElementById("l2QueueList").innerHTML = queue.map((item) => `
+          <div class="list-row ${item.isNewborn ? "nb-row" : ""}">
+            <div>
+              <strong>#${item.serial} — ${item.name}</strong>
+              ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "নবজাতক" : "NEWBORN"}</span>` : ""}
+              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • ${item.visitType === "report" ? (lang === "bn" ? "রিপোর্ট" : "Report") : (lang === "bn" ? "নতুন" : "New")} • PIN: ${item.pin}</div>
+            </div>
+            <div class="row-btns">
+              <button class="btn btn-primary btn-sm" data-op="call" data-id="${item.id}">${lang === "bn" ? "ডাকুন" : "Call"}</button>
+              <button class="btn btn-danger-outline btn-sm" data-op="absent" data-id="${item.id}">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</button>
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("l2AbsentList").innerHTML = absents.map((item) => `
+          <div class="list-row">
+            <div>
+              <strong>#${item.serial} — ${item.name}</strong>
+              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • PIN: ${item.pin}</div>
+            </div>
+            <div class="row-btns">
+              <button class="btn btn-outline btn-sm" data-op="requeue" data-id="${item.id}">${lang === "bn" ? "পুনরায় যুক্ত" : "Re-Queue"}</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (uid === STAFF_UIDS.DOCTOR) {
+        const current = all.find((x) => x.status === "calling");
+        document.getElementById("l3CurrentSerial").textContent = current ? `#${current.serial}` : "--";
+        document.getElementById("l3CurrentInfo").textContent = current
+          ? `${current.name} (${formatAgeText(current.ageYears, current.ageMonths, current.ageDays)}) • ${current.visitType === "report" ? (lang === "bn" ? "রিপোর্ট" : "Report") : (lang === "bn" ? "নতুন রোগী" : "New")}${current.isNewborn ? (lang === "bn" ? " [নবজাতক অগ্রাধিকার]" : " [NEWBORN PRIORITY]") : ""}`
+          : TEXT[lang].noPatientChamber;
+        document.getElementById("l3StatsBadge").textContent = `${lang === "bn" ? "অপেক্ষমান" : "Waiting"}: ${queue.length} | ${lang === "bn" ? "সম্পন্ন" : "Done"}: ${doneTotal}`;
+
+        document.getElementById("l3NextList").innerHTML = queue.slice(0, 10).map((item) => `
+          <div class="list-row ${item.isNewborn ? "nb-row" : ""}">
+            <div>
+              <strong>#${item.serial} — ${item.name}</strong>
+              ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "০–৩০ দিন" : "0–30d"}</span>` : ""}
+              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • ${item.visitType === "report" ? (lang === "bn" ? "রিপোর্ট" : "Report") : (lang === "bn" ? "নতুন" : "New")}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    document.getElementById("l1Search").addEventListener("input", () => {
+      if (auth.currentUser) renderStaffPanels(auth.currentUser.uid);
+    });
+
+    document.getElementById("walkinForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      const name = document.getElementById("wName").value.trim();
+      const ageYears = Math.max(0, Number(document.getElementById("wYears").value) || 0);
+      const ageMonths = Math.max(0, Number(document.getElementById("wMonths").value) || 0);
+      const ageDays = Math.max(0, Number(document.getElementById("wDays").value) || 0);
+      const phone = document.getElementById("wPhone").value.trim() || "Walk-In";
+      const visitType = document.getElementById("wVisit").value;
+
+      try {
+        const counterRef = ref(db, `chamber2/counters/${TODAY}`);
+        const tx = await runTransaction(counterRef, (curr) => (curr || 0) + 1);
+        const serial = tx.snapshot.val();
+        const pin = String(Math.floor(1000 + Math.random() * 9000));
+        const isNewborn = isNewbornAge(ageYears, ageMonths, ageDays);
+
+        const newRef = push(ref(db, `chamber2/bookings/${TODAY}`));
+        await set(newRef, {
+          serial,
+          name,
+          ageVal: ageYears > 0 ? ageYears : (ageMonths > 0 ? ageMonths : ageDays),
+          ageUnit: ageYears > 0 ? "years" : (ageMonths > 0 ? "months" : "days"),
+          ageYears,
+          ageMonths,
+          ageDays,
+          isNewborn,
+          phone,
+          visitType,
+          pin,
+          payment: "paid",
+          status: "waiting",
+          createdAt: Date.now()
+        });
+
+        e.target.reset();
+        document.getElementById("wYears").value = "0";
+        document.getElementById("wMonths").value = "0";
+        document.getElementById("wDays").value = "0";
+        await updateWaitingTotal();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("staffArea").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-op]");
+      if (!btn) return;
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      const op = btn.getAttribute("data-op");
+      const id = btn.getAttribute("data-id");
+      const item = bookingsMap[id];
+      if (!item) return;
+
+      try {
+        if (op === "pay") {
+          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { payment: "paid" });
+          await updateWaitingTotal();
+        } else if (op === "call") {
+          for (const b of listSorted()) {
+            if (b.status === "calling") {
+              await update(ref(db, `chamber2/bookings/${TODAY}/${b.id}`), { status: "done" });
+            }
+          }
+          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "calling" });
+          await update(ref(db, "chamber2/live"), {
+            currentSerial: item.serial,
+            prioritySerial: item.isNewborn ? item.serial : 0
+          });
+          await updateWaitingTotal();
+        } else if (op === "absent") {
+          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "absent" });
+          await updateWaitingTotal();
+        } else if (op === "requeue") {
+          await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "waiting" });
+          await updateWaitingTotal();
+        }
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("l2CallNextBtn").addEventListener("click", async () => {
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      const all = listSorted();
+      const queue = queueOrdered(all);
+      if (queue.length === 0) return;
+
+      try {
+        for (const b of all) {
+          if (b.status === "calling") {
+            await update(ref(db, `chamber2/bookings/${TODAY}/${b.id}`), { status: "done" });
+          }
+        }
+
+        const next = queue[0];
+        await update(ref(db, `chamber2/bookings/${TODAY}/${next.id}`), { status: "calling" });
+        await update(ref(db, "chamber2/live"), {
+          currentSerial: next.serial,
+          prioritySerial: next.isNewborn ? next.serial : 0
+        });
+        await updateWaitingTotal();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("l2ToggleOpenBtn").addEventListener("click", async () => {
+      try {
+        await update(ref(db, "chamber2/live"), { bookingOpen: !(liveInfo.bookingOpen !== false) });
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("l2SaveNoticeBtn").addEventListener("click", async () => {
+      try {
+        const txt = document.getElementById("l2NoticeInput").value.trim();
+        await update(ref(db, "chamber2/live"), { notice: txt });
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("l3DoneBtn").addEventListener("click", async () => {
+      const current = listSorted().find((x) => x.status === "calling");
+      if (!current) return;
+      try {
+        await update(ref(db, `chamber2/bookings/${TODAY}/${current.id}`), { status: "done" });
+        await update(ref(db, "chamber2/live"), { prioritySerial: 0 });
+        await updateWaitingTotal();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const uid = user ? user.uid : null;
+      const isStaff = !!(uid && Object.values(STAFF_UIDS).includes(uid));
+
+      document.getElementById("publicArea").classList.toggle("hidden", isStaff);
+      document.getElementById("staffArea").classList.toggle("hidden", !isStaff);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isStaff);
+
+      document.getElementById("layer1Box").classList.toggle("hidden", uid !== STAFF_UIDS.FEE_DESK);
+      document.getElementById("layer2Box").classList.toggle("hidden", uid !== STAFF_UIDS.SERIAL_CTRL);
+      document.getElementById("layer3Box").classList.toggle("hidden", uid !== STAFF_UIDS.DOCTOR);
+
+      if (isStaff && openAdminAfterLogin) {
+        document.getElementById("adminDataPanel").classList.remove("hidden");
+      }
+
+      if (staffListener) {
+        staffListener();
+        staffListener = null;
+      }
+
+      if (isStaff) {
+        staffListener = onValue(ref(db, `chamber2/bookings/${TODAY}`), (snap) => {
+          bookingsMap = snap.val() || {};
+          renderStaffPanels(uid);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
