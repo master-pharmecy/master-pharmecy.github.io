@@ -25,7 +25,7 @@
       --gold-text: #92400e;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --radius: 10px;
+      --radius: 12px;
     }
 
     * {
@@ -43,24 +43,24 @@
     }
 
     .wrap {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
     }
 
     body.is-desktop .wrap {
-      padding: 24px 20px;
+      padding: 28px 24px;
     }
 
     .offline-bar {
       background: var(--danger);
       color: #ffffff;
       text-align: center;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
       display: none;
     }
 
@@ -73,8 +73,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -85,9 +85,9 @@
     }
 
     .cross-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--danger-bg);
       border: 1px solid #fecaca;
       display: grid;
@@ -96,10 +96,11 @@
     }
 
     .site-brand {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--primary);
       line-height: 1.2;
+      letter-spacing: -0.01em;
     }
 
     .header-controls {
@@ -114,14 +115,18 @@
       justify-content: center;
       gap: 6px;
       border: 1px solid transparent;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 10px 16px;
       font-size: 15px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
     }
 
     .btn:disabled {
@@ -150,7 +155,7 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 13px;
     }
 
@@ -189,7 +194,8 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: #ffffff;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .banner-img {
@@ -202,29 +208,30 @@
     .live-strip {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .live-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
     }
 
     .live-lbl {
       font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
     }
 
     .live-num {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 800;
       color: var(--primary);
       font-family: 'Inter', sans-serif;
       line-height: 1.15;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .notice-box {
@@ -232,28 +239,29 @@
       border: 1px solid var(--gold-border);
       color: var(--gold-text);
       border-radius: var(--radius);
-      padding: 13px 16px;
+      padding: 14px 16px;
       margin-bottom: 16px;
       font-size: 15px;
     }
 
     .notice-title {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .action-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .action-bar .btn {
       flex: 1 1 200px;
-      padding: 13px 18px;
+      padding: 14px 18px;
       font-size: 16px;
     }
 
@@ -261,45 +269,50 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
     }
 
-    @keyframes buzzPulse {
-      0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-      20% { transform: translateX(-6px); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.25); }
-      40% { transform: translateX(6px); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+    @keyframes loudBuzz {
+      0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      15% { transform: translateX(-7px); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0.25); }
+      30% { transform: translateX(7px); box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
     }
 
     .buzzing {
-      animation: buzzPulse 0.65s ease 4;
+      animation: loudBuzz 0.55s ease 5;
       border-color: var(--danger) !important;
       background: var(--danger-bg) !important;
     }
 
     .panel-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
     .panel-title {
       font-size: 18px;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .close-btn {
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 5px 11px;
+      border-radius: 7px;
+      padding: 6px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -311,7 +324,7 @@
     }
 
     .field {
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
 
     label {
@@ -327,7 +340,7 @@
       background: #ffffff;
       color: var(--text);
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 10px 12px;
       font-size: 15px;
       font-family: inherit;
@@ -369,19 +382,19 @@
 
     .msg-box {
       padding: 11px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 14px;
       margin-bottom: 14px;
       display: none;
     }
 
     .msg-box.show { display: block; }
-    .msg-err { background: var(--danger-bg); border: 1px solid #fca5a5; color: var(--danger); font-weight: 600; }
+    .msg-err { background: var(--danger-bg); border: 1px solid #fca5a5; color: var(--danger); font-weight: 700; }
     .msg-ok { background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary); font-weight: 600; }
 
     .ticket-box {
       border: 2px solid var(--primary);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 18px;
       background: #ffffff;
     }
@@ -456,8 +469,8 @@
       border: 1px solid #bae6fd;
       background: #f0f9ff;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
 
     .spotlight-title {
@@ -468,10 +481,37 @@
     }
 
     .spotlight-main {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 20px;
+      font-family: 'Inter', sans-serif;
+      color: var(--primary);
+    }
+
+    .stat-tile span {
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .list-stack {
@@ -481,8 +521,8 @@
 
     .list-row {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 12px 14px;
       background: var(--surface-soft);
       display: flex;
       flex-wrap: wrap;
@@ -508,8 +548,8 @@
     }
 
     .footer {
-      margin-top: 28px;
-      padding-top: 16px;
+      margin-top: 32px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
@@ -535,8 +575,8 @@
       background: var(--surface-soft);
       border: 1px solid #cbd5e1;
       color: var(--text);
-      border-radius: 7px;
-      padding: 6px 12px;
+      border-radius: 8px;
+      padding: 7px 14px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
@@ -568,6 +608,10 @@
       padding: 20px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
       margin: auto;
+    }
+
+    .modal-card.wide-card {
+      max-width: 680px;
     }
 
     .hidden { display: none !important; }
@@ -664,7 +708,7 @@
           <button class="btn btn-primary btn-sm" id="toggleWalkinFormBtn" type="button" data-i18n="walkinBtn">+ ফোনহীন রোগী এন্ট্রি</button>
         </div>
 
-        <form id="walkinForm" class="hidden" style="margin-bottom:18px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);">
+        <form id="walkinForm" class="hidden" style="margin-bottom:18px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft);">
           <div class="panel-head" style="margin-bottom:12px;padding-bottom:8px;">
             <strong data-i18n="walkinHead">নতুন কাউন্টার / ফোনহীন রোগী এন্ট্রি</strong>
             <button class="close-btn" id="closeWalkinFormBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
@@ -709,7 +753,7 @@
           <span class="badge b-calling" id="serialPanelBadge">--</span>
         </div>
 
-        <div id="serialBuzzBanner" class="msg-box msg-err" data-i18n="buzzAlertMsg">🔔 ডাক্তার বেল বাজিয়েছেন! সিরিয়াল কন্ট্রোল চেক করুন।</div>
+        <div id="serialBuzzBanner" class="msg-box msg-err" data-i18n="buzzAlertMsg">🔔 বেল অ্যালার্ট! সিরিয়াল অবস্থা চেক করুন।</div>
 
         <div class="spotlight-box">
           <div class="spotlight-title" data-i18n="insideNowLbl">ভেতরে আছেন (Inside Now)</div>
@@ -734,7 +778,10 @@
       <div id="doctorPanel" class="panel-card hidden">
         <div class="panel-head">
           <h2 class="panel-title" data-i18n="doctorPanelTitle">Doctor Panel</h2>
-          <span class="badge b-paid" id="docStatsBadge">0</span>
+          <div class="row-btns">
+            <button class="btn btn-outline btn-sm" id="docOverviewBtn" type="button" data-i18n="overviewBtn">Overview</button>
+            <span class="badge b-paid" id="docStatsBadge">0</span>
+          </div>
         </div>
 
         <div class="spotlight-box">
@@ -747,7 +794,7 @@
 
         <div class="row-btns" style="margin-bottom:16px;">
           <button class="btn btn-primary" id="docCompleteBtn" type="button" style="flex:1 1 180px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
-          <button class="btn btn-bell" id="docRingBellBtn" type="button" data-i18n="ringBellBtn">🔔 বেল বাজান (Buzz Serial)</button>
+          <button class="btn btn-bell" id="docRingBellBtn" type="button" data-i18n="ringBellBtn">🔔 বেল বাজান</button>
         </div>
 
         <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
@@ -826,6 +873,20 @@
         </button>
       </div>
     </footer>
+  </div>
+
+  <div class="modal-bg hidden" id="overviewModal">
+    <div class="modal-card wide-card">
+      <div class="panel-head">
+        <h3 class="panel-title" data-i18n="overviewTitle">Full-Day Patient Overview</h3>
+        <button class="close-btn" id="closeOverviewModalBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
+      </div>
+      <div class="overview-grid" id="overviewStatsGrid"></div>
+      <div class="field">
+        <input type="text" id="overviewSearch" data-i18n-placeholder="searchPlaceholder" placeholder="নাম, সিরিয়াল বা মোবাইল নম্বর দিয়ে খুঁজুন..." />
+      </div>
+      <div class="list-stack" id="overviewList" style="max-height:55vh;overflow-y:auto;"></div>
+    </div>
   </div>
 
   <div class="modal-bg hidden" id="bookModal">
@@ -1037,12 +1098,14 @@
         serialPanelTitle: "Serial Panel",
         doctorPanelTitle: "Doctor Panel",
         adminPanelTitle: "Admin Panel",
+        overviewBtn: "Overview",
+        overviewTitle: "আজকের সম্পূর্ণ রোগী তালিকা ও লুকআপ",
         insideNowLbl: "ভেতরে আছেন (Inside Now)",
         nextUpLbl: "পরবর্তী সিরিয়াল (Next)",
         callNextBtn: "পরবর্তী রোগী ডাকুন",
         undoNextBtn: "ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)",
-        ringBellBtn: "🔔 বেল বাজান (Buzz Serial)",
-        buzzAlertMsg: "🔔 ডাক্তার বেল বাজিয়েছেন! সিরিয়াল কন্ট্রোল চেক করুন।",
+        ringBellBtn: "🔔 বেল বাজান",
+        buzzAlertMsg: "🔔 বেল অ্যালার্ট! সিরিয়াল অবস্থা চেক করুন।",
         serialControlHead: "সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ",
         toggleBookingBtn: "সিরিয়াল চালু / বন্ধ করুন",
         chimeDurLbl: "নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
@@ -1127,12 +1190,14 @@
         serialPanelTitle: "Serial Panel",
         doctorPanelTitle: "Doctor Panel",
         adminPanelTitle: "Admin Panel",
+        overviewBtn: "Overview",
+        overviewTitle: "Full-Day Patient Overview & Lookup",
         insideNowLbl: "Inside Now",
         nextUpLbl: "Next Up",
         callNextBtn: "Call Next Patient",
         undoNextBtn: "Undo Accidental Next",
-        ringBellBtn: "🔔 Ring Bell (Buzz Serial)",
-        buzzAlertMsg: "🔔 Doctor rang the bell! Check Serial control.",
+        ringBellBtn: "🔔 Ring Bell",
+        buzzAlertMsg: "🔔 Bell Alert! Check Serial status.",
         serialControlHead: "Serial ON / OFF Control",
         toggleBookingBtn: "Toggle Serial ON / OFF",
         chimeDurLbl: "Notification Sound Duration (1, 2, or 3 Seconds)",
@@ -1182,15 +1247,13 @@
       notice: "",
       bookingOpen: true,
       waitingCount: 0,
-      lastDoneTick: 0,
-      bellAlertTick: 0,
+      alertTick: 0,
       chimeSeconds: 3,
       prevCallingId: "",
       prevSerial: 0,
       prevPrioritySerial: 0
     };
-    let prevDoneTick = 0;
-    let prevBellTick = 0;
+    let prevAlertTick = 0;
     let bookingsMap = {};
     let staffListener = null;
     let isConnected = navigator.onLine;
@@ -1215,67 +1278,71 @@
     document.addEventListener("pointerdown", unlockAudioContext, { passive: true });
     document.addEventListener("keydown", unlockAudioContext, { passive: true });
 
-    function playDingDongSound(durationSec = 3, isBuzz = false) {
+    function playLoudBellBuzz(durationSec = 3) {
       const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
       const ctx = unlockAudioContext();
       if (!ctx) return;
 
       try {
         const now = ctx.currentTime;
-        const cycles = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
+        const cycles = clampedSec === 1 ? 2 : clampedSec === 2 ? 4 : 6;
+        const step = clampedSec / cycles;
 
-        for (let c = 0; c < cycles; c++) {
-          const startBase = now + c * 0.96;
-          if (startBase - now >= clampedSec) break;
+        for (let i = 0; i < cycles; i++) {
+          const t0 = now + i * step;
+          const dur = Math.max(0.08, step * 0.72);
+          const f1 = i % 2 === 0 ? 1174.66 : 880;
+          const f2 = i % 2 === 0 ? 1567.98 : 1174.66;
 
-          const pattern = isBuzz
-            ? [
-                { freq: 1046.5, offset: 0, dur: 0.14, type: "triangle" },
-                { freq: 783.99, offset: 0.16, dur: 0.22, type: "triangle" },
-                { freq: 1046.5, offset: 0.42, dur: 0.14, type: "triangle" },
-                { freq: 783.99, offset: 0.58, dur: 0.24, type: "triangle" }
-              ]
-            : [
-                { freq: 1046.5, offset: 0, dur: 0.28, type: "sine" },
-                { freq: 783.99, offset: 0.28, dur: 0.48, type: "sine" }
-              ];
-
-          pattern.forEach((n) => {
-            const tStart = startBase + n.offset;
-            const remaining = clampedSec - (tStart - now);
-            if (remaining <= 0.03) return;
-            const dur = Math.min(n.dur, remaining);
-
+          [f1, f2].forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = n.type;
-            osc.frequency.setValueAtTime(n.freq, tStart);
-            gain.gain.setValueAtTime(0.0001, tStart);
-            gain.gain.exponentialRampToValueAtTime(isBuzz ? 0.16 : 0.12, tStart + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, tStart + dur);
+            osc.type = idx === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(tStart);
-            osc.stop(tStart + dur + 0.02);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
           });
         }
       } catch (_) {}
     }
 
-    function triggerSerialBuzzVisual() {
-      const panel = document.getElementById("serialPanel");
+    function triggerBuzzVisualAll() {
+      const targets = [
+        document.getElementById("serialPanel"),
+        document.getElementById("doctorPanel"),
+        document.getElementById("cashierPanel"),
+        document.querySelector(".live-strip")
+      ];
+      targets.forEach((el) => {
+        if (!el || el.classList.contains("hidden")) return;
+        el.classList.remove("buzzing");
+        void el.offsetWidth;
+        el.classList.add("buzzing");
+        setTimeout(() => el.classList.remove("buzzing"), 2800);
+      });
+
       const banner = document.getElementById("serialBuzzBanner");
-      panel.classList.remove("buzzing");
-      void panel.offsetWidth;
-      panel.classList.add("buzzing");
-      banner.classList.add("show");
-      if (navigator.vibrate) {
-        try { navigator.vibrate([220, 120, 220, 120, 300]); } catch (_) {}
+      if (banner) {
+        banner.classList.add("show");
+        setTimeout(() => banner.classList.remove("show"), 3200);
       }
-      setTimeout(() => {
-        panel.classList.remove("buzzing");
-        banner.classList.remove("show");
-      }, 3200);
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([220, 90, 220, 90, 260]); } catch (_) {}
+      }
+    }
+
+    async function emitLoudBellAll() {
+      unlockAudioContext();
+      const nextTick = (Number(liveInfo.alertTick) || 0) + 1;
+      await update(ref(db, "chamber2/live"), { alertTick: nextTick });
+      playLoudBellBuzz(liveInfo.chimeSeconds);
+      triggerBuzzVisualAll();
     }
 
     function getBdDate() {
@@ -1334,6 +1401,9 @@
       if (activeTicket) renderTicketView(activeTicket);
       if (auth.currentUser && Object.values(ROLES).includes(auth.currentUser.uid)) {
         renderRolePanels(auth.currentUser.uid);
+        if (!document.getElementById("overviewModal").classList.contains("hidden")) {
+          renderOverviewModal();
+        }
       }
     }
 
@@ -1470,22 +1540,14 @@
 
     onValue(ref(db, "chamber2/live"), (snap) => {
       const v = snap.val() || {};
-      const nextDoneTick = Number(v.lastDoneTick) || 0;
-      const nextBellTick = Number(v.bellAlertTick) || 0;
+      const nextAlertTick = Number(v.alertTick) || Number(v.lastDoneTick) || Number(v.bellAlertTick) || 0;
       const sec = [1, 2, 3].includes(Number(v.chimeSeconds)) ? Number(v.chimeSeconds) : 3;
 
-      if (prevDoneTick > 0 && nextDoneTick > prevDoneTick) {
-        playDingDongSound(sec, false);
+      if (prevAlertTick > 0 && nextAlertTick > prevAlertTick) {
+        playLoudBellBuzz(sec);
+        triggerBuzzVisualAll();
       }
-      if (prevBellTick > 0 && nextBellTick > prevBellTick) {
-        playDingDongSound(sec, true);
-        if (auth.currentUser && auth.currentUser.uid === ROLES.SERIAL) {
-          triggerSerialBuzzVisual();
-        }
-      }
-
-      prevDoneTick = nextDoneTick;
-      prevBellTick = nextBellTick;
+      prevAlertTick = nextAlertTick;
 
       liveInfo = {
         currentSerial: v.currentSerial || 0,
@@ -1493,8 +1555,7 @@
         notice: v.notice || "",
         bookingOpen: v.bookingOpen !== false,
         waitingCount: v.waitingCount || 0,
-        lastDoneTick: nextDoneTick,
-        bellAlertTick: nextBellTick,
+        alertTick: nextAlertTick,
         chimeSeconds: sec,
         prevCallingId: v.prevCallingId || "",
         prevSerial: v.prevSerial || 0,
@@ -1511,9 +1572,9 @@
 
     function statusBadgeHtml(t) {
       if (t.status === "done") return `<span class="badge b-done">${lang === "bn" ? "সম্পন্ন" : "Completed"}</span>`;
-      if (t.status === "calling") return `<span class="badge b-calling">${lang === "bn" ? "ভেতরে / ডাকা হচ্ছে" : "Inside / Calling"}</span>`;
+      if (t.status === "calling") return `<span class="badge b-calling">${lang === "bn" ? "ভেতরে" : "Inside"}</span>`;
       if (t.status === "absent") return `<span class="badge b-absent">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</span>`;
-      if (t.payment === "paid") return `<span class="badge b-paid">${lang === "bn" ? "কনফার্মড (অপেক্ষমান)" : "Confirmed"}</span>`;
+      if (t.payment === "paid") return `<span class="badge b-paid">${lang === "bn" ? "কনফার্মড" : "Confirmed"}</span>`;
       return `<span class="badge b-pending">${lang === "bn" ? "ফি বাকি" : "Pending Fee"}</span>`;
     }
 
@@ -1803,7 +1864,14 @@
     });
 
     function listSorted() {
-      return Object.entries(bookingsMap).map(([id, v]) => ({ id, ...v })).sort((a, b) => a.serial - b.serial);
+      return Object.entries(bookingsMap)
+        .map(([id, v]) => ({ id, ...v }))
+        .sort((a, b) => {
+          if (Boolean(a.isNewborn) !== Boolean(b.isNewborn)) {
+            return a.isNewborn ? -1 : 1;
+          }
+          return a.serial - b.serial;
+        });
     }
 
     function priorityQueue(list) {
@@ -1842,6 +1910,7 @@
         prioritySerial: item.isNewborn ? item.serial : 0
       });
       await updateWaitingTotal();
+      await emitLoudBellAll();
     }
 
     async function undoLastCall() {
@@ -1877,7 +1946,7 @@
       unlockAudioContext();
       const all = listSorted();
       const inside = all.find((x) => x.status === "calling");
-      const nextTick = (Number(liveInfo.lastDoneTick) || 0) + 1;
+      const nextTick = (Number(liveInfo.alertTick) || 0) + 1;
 
       if (inside) {
         await update(ref(db, `chamber2/bookings/${TODAY}/${inside.id}`), { status: "done" });
@@ -1885,18 +1954,60 @@
 
       await update(ref(db, "chamber2/live"), {
         prioritySerial: 0,
-        lastDoneTick: nextTick
+        alertTick: nextTick
       });
       await updateWaitingTotal();
-      playDingDongSound(liveInfo.chimeSeconds, false);
+      playLoudBellBuzz(liveInfo.chimeSeconds);
+      triggerBuzzVisualAll();
     }
 
-    async function ringDoctorBell() {
-      unlockAudioContext();
-      const nextBell = (Number(liveInfo.bellAlertTick) || 0) + 1;
-      await update(ref(db, "chamber2/live"), { bellAlertTick: nextBell });
-      playDingDongSound(liveInfo.chimeSeconds, true);
+    function renderOverviewModal() {
+      const all = listSorted().sort((a, b) => a.serial - b.serial);
+      const nbCount = all.filter((x) => x.isNewborn).length;
+      const insideCount = all.filter((x) => x.status === "calling").length;
+      const waitingCount = all.filter((x) => x.payment === "paid" && x.status === "waiting").length;
+      const doneCount = all.filter((x) => x.status === "done").length;
+
+      document.getElementById("overviewStatsGrid").innerHTML = `
+        <div class="stat-tile"><strong>${all.length}</strong><span>${lang === "bn" ? "মোট রোগী" : "Total"}</span></div>
+        <div class="stat-tile"><strong>${nbCount}</strong><span>${lang === "bn" ? "নবজাতক (০–৩০দ)" : "Newborns"}</span></div>
+        <div class="stat-tile"><strong>${insideCount}</strong><span>${lang === "bn" ? "ভেতরে" : "Inside"}</span></div>
+        <div class="stat-tile"><strong>${waitingCount}</strong><span>${lang === "bn" ? "অপেক্ষমান" : "Waiting"}</span></div>
+        <div class="stat-tile"><strong>${doneCount}</strong><span>${lang === "bn" ? "সম্পন্ন" : "Done"}</span></div>
+      `;
+
+      const q = document.getElementById("overviewSearch").value.trim().toLowerCase();
+      const filtered = all.filter((item) =>
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        String(item.serial).includes(q) ||
+        (item.phone && item.phone.toLowerCase().includes(q))
+      );
+
+      document.getElementById("overviewList").innerHTML = filtered.map((item) => `
+        <div class="list-row ${item.isNewborn ? "nb-row" : ""} ${item.status === "calling" ? "inside-row" : ""}">
+          <div>
+            <strong>#${item.serial} — ${item.name}</strong>
+            ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "০–৩০ দিন" : "0–30d"}</span>` : ""}
+            ${statusBadgeHtml(item)}
+            <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • ${lang === "bn" ? "ফোন" : "Phone"}: ${item.phone} • PIN: <strong>${item.pin}</strong></div>
+          </div>
+        </div>
+      `).join("");
     }
+
+    document.getElementById("docOverviewBtn").addEventListener("click", () => {
+      unlockAudioContext();
+      document.getElementById("overviewSearch").value = "";
+      renderOverviewModal();
+      document.getElementById("overviewModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeOverviewModalBtn").addEventListener("click", () => {
+      document.getElementById("overviewModal").classList.add("hidden");
+    });
+
+    document.getElementById("overviewSearch").addEventListener("input", renderOverviewModal);
 
     function renderRolePanels(uid) {
       const all = listSorted();
@@ -1905,11 +2016,18 @@
       const queue = priorityQueue(all);
       const inside = all.find((x) => x.status === "calling");
       const nextPatient = queue[0] || null;
+      const fullOrdered = [
+        ...(inside ? [inside] : []),
+        ...queue,
+        ...all.filter((x) => x.status === "done" && (!inside || x.id !== inside.id)),
+        ...all.filter((x) => x.status === "absent"),
+        ...all.filter((x) => x.payment !== "paid" && x.status === "waiting")
+      ];
 
       if (uid === ROLES.CASHIER) {
         document.getElementById("cashierPaidBadge").textContent = `${lang === "bn" ? "পরিশোধিত" : "Paid"}: ${paidTotal}`;
         const q = document.getElementById("cashierSearch").value.trim().toLowerCase();
-        const rows = all.filter((item) =>
+        const rows = fullOrdered.filter((item) =>
           !q ||
           item.name.toLowerCase().includes(q) ||
           String(item.serial).includes(q) ||
@@ -1949,7 +2067,8 @@
         const orderedDisplay = [
           ...(inside ? [inside] : []),
           ...queue,
-          ...activeList.filter((x) => x.status === "done" && (!inside || x.id !== inside.id))
+          ...activeList.filter((x) => x.status === "done" && (!inside || x.id !== inside.id)),
+          ...activeList.filter((x) => x.payment !== "paid" && x.status === "waiting")
         ];
 
         document.getElementById("spFullList").innerHTML = orderedDisplay.map((item) => `
@@ -1991,21 +2110,20 @@
           : "--";
         document.getElementById("docStatsBadge").textContent = `${lang === "bn" ? "অপেক্ষমান" : "Waiting"}: ${queue.length} | ${lang === "bn" ? "সম্পন্ন" : "Done"}: ${doneTotal}`;
 
-        const docList = [
-          ...(inside ? [inside] : []),
-          ...queue
-        ];
-
-        document.getElementById("docFullList").innerHTML = docList.map((item) => `
+        document.getElementById("docFullList").innerHTML = fullOrdered.map((item) => `
           <div class="list-row ${item.isNewborn ? "nb-row" : ""} ${item.status === "calling" ? "inside-row" : ""}">
             <div>
               <strong>#${item.serial} — ${item.name}</strong>
               ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "০–৩০ দিন" : "0–30d"}</span>` : ""}
               ${statusBadgeHtml(item)}
-              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)}</div>
+              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • PIN: <strong>${item.pin}</strong></div>
             </div>
           </div>
         `).join("");
+      }
+
+      if (!document.getElementById("overviewModal").classList.contains("hidden")) {
+        renderOverviewModal();
       }
     }
 
@@ -2200,7 +2318,7 @@
         return;
       }
       try {
-        await ringDoctorBell();
+        await emitLoudBellAll();
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2232,7 +2350,7 @@
           ? Number(document.getElementById("adminChimeSec").value)
           : 3;
         await update(ref(db, "chamber2/live"), { chimeSeconds: sec });
-        playDingDongSound(sec, false);
+        playLoudBellBuzz(sec);
         showAdminMsg(lang === "bn" ? `সাউন্ড সময় ${sec} সেকেন্ড সেভ হয়েছে।` : `Chime duration saved as ${sec}s.`);
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
