@@ -25,6 +25,8 @@
       --gold-text: #92400e;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
+      --locked-bg: #f1f5f9;
+      --locked-text: #64748b;
       --radius: 12px;
     }
 
@@ -72,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
@@ -109,11 +111,33 @@
       gap: 8px;
     }
 
+    .sound-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+      transition: all 0.15s ease;
+    }
+
+    .sound-pill.ready {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       border: 1px solid transparent;
       border-radius: 9px;
       padding: 10px 16px;
@@ -130,7 +154,6 @@
     }
 
     .btn:disabled {
-      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -141,6 +164,13 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    .btn-locked {
+      background: var(--locked-bg);
+      color: var(--locked-text);
+      border-color: #cbd5e1;
+      opacity: 0.92;
     }
 
     .btn-outline {
@@ -489,7 +519,7 @@
 
     .overview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -631,12 +661,13 @@
         <div class="site-brand" data-i18n="brandName">মাস্টার ফার্মেসী</div>
       </div>
       <div class="header-controls">
+        <button class="sound-pill" id="soundStatusBtn" type="button" data-i18n="soundTapHint">🔔 বেল চালু করতে ট্যাপ করুন</button>
         <button class="btn btn-outline btn-sm" id="langBtn" type="button">English</button>
         <button class="btn btn-danger-outline btn-sm hidden" id="logoutBtn" type="button" data-i18n="logout">লগআউট</button>
       </div>
     </header>
 
-    <div id="publicArea">
+    <div id="publicArea" class="hidden">
       <section class="banner-wrap">
         <img id="bannerImg" class="banner-img" src="banner.png" alt="Master Pharmacy" />
       </section>
@@ -660,7 +691,10 @@
       <div id="publicMsg" class="msg-box"></div>
 
       <div class="action-bar" id="publicActionBar">
-        <button class="btn btn-primary" id="openBookBtn" type="button" data-i18n="openBookBtn">সিরিয়াল বুক করুন</button>
+        <button class="btn btn-primary" id="openBookBtn" type="button">
+          <span id="bookBtnIcon"></span>
+          <span id="bookBtnLabel" data-i18n="openBookBtn">সিরিয়াল বুক করুন</span>
+        </button>
         <button class="btn btn-outline" id="openFindBtn" type="button" data-i18n="openFindBtn">টিকেট দেখুন</button>
       </div>
 
@@ -765,7 +799,7 @@
 
         <div class="row-btns" style="margin-bottom:16px;">
           <button class="btn btn-primary" id="spCallNextBtn" type="button" data-i18n="callNextBtn">পরবর্তী রোগী ডাকুন</button>
-          <button class="btn btn-outline" id="spUndoNextBtn" type="button" data-i18n="undoNextBtn">ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)</button>
+          <button class="btn btn-outline" id="spUndoNextBtn" type="button" disabled data-i18n="undoNextBtn">ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)</button>
         </div>
 
         <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
@@ -817,7 +851,7 @@
         <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
           <label for="adminChimeSec" data-i18n="chimeDurLbl">নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)</label>
           <div style="display:flex;gap:8px;align-items:center;">
-            <select id="adminChimeSec" style="max-width:180px;">
+            <select id="adminChimeSec" style="max-width:190px;">
               <option value="1" data-i18n="sec1">1 Second (১ সেকেন্ড)</option>
               <option value="2" data-i18n="sec2">2 Seconds (২ সেকেন্ড)</option>
               <option value="3" selected data-i18n="sec3">3 Seconds (৩ সেকেন্ড)</option>
@@ -878,7 +912,7 @@
   <div class="modal-bg hidden" id="overviewModal">
     <div class="modal-card wide-card">
       <div class="panel-head">
-        <h3 class="panel-title" data-i18n="overviewTitle">Full-Day Patient Overview</h3>
+        <h3 class="panel-title" data-i18n="overviewTitle">আজকের সম্পূর্ণ রোগী তালিকা ও লুকআপ</h3>
         <button class="close-btn" id="closeOverviewModalBtn" type="button" data-i18n="closeBtn">✕ বন্ধ করুন</button>
       </div>
       <div class="overview-grid" id="overviewStatsGrid"></div>
@@ -1047,6 +1081,8 @@
       DOCTOR: "5a0EskAlNnfVcLgbm0KFYcRoyC92"
     };
 
+    const LOCK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>`;
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
@@ -1056,6 +1092,8 @@
         pageTitle: "Master Pharmacy",
         offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
         brandName: "মাস্টার ফার্মেসী",
+        soundTapHint: "🔔 বেল চালু করতে ট্যাপ করুন",
+        soundReadyText: "🔔 বেল চালু",
         logout: "লগআউট",
         serialOn: "চালু (ON)",
         serialOff: "বন্ধ (OFF)",
@@ -1063,6 +1101,7 @@
         runningSerialLbl: "বর্তমান চলমান সিরিয়াল",
         waitingLbl: "অপেক্ষমান রোগী",
         openBookBtn: "সিরিয়াল বুক করুন",
+        lockedBookBtn: "সিরিয়াল বন্ধ (Locked)",
         openFindBtn: "টিকেট দেখুন",
         bookFormTitle: "সিরিয়াল বুকিং",
         closeBtn: "✕ বন্ধ করুন",
@@ -1137,7 +1176,7 @@
         saveEditBtn: "পরিবর্তন সেভ করুন",
         noInternetErr: "ইন্টারনেট সংযোগ নেই। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
         invalidPhoneErr: "সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।",
-        bookingClosedErr: "এই মুহূর্তে সিরিয়াল বন্ধ (OFF) আছে।",
+        bookingClosedErr: "এই মুহূর্তে সিরিয়াল বন্ধ (Locked) আছে।",
         alreadyDeviceErr: "এই ডিভাইস থেকে আজ ইতিমধ্যে একটি সিরিয়াল নেওয়া হয়েছে।",
         alreadyPhoneErr: "এই মোবাইল নম্বর থেকে আজ ইতিমধ্যে সিরিয়াল নেওয়া হয়েছে।",
         bookedOkMsg: "সিরিয়াল সফলভাবে নিশ্চিত হয়েছে।",
@@ -1148,6 +1187,8 @@
         pageTitle: "Master Pharmacy",
         offlineBanner: "No internet connection! Please check your network.",
         brandName: "Master Pharmacy",
+        soundTapHint: "🔔 Tap to Enable Bell",
+        soundReadyText: "🔔 Bell Active",
         logout: "Logout",
         serialOn: "ON",
         serialOff: "OFF",
@@ -1155,6 +1196,7 @@
         runningSerialLbl: "Running Serial",
         waitingLbl: "Waiting Patients",
         openBookBtn: "Book Serial",
+        lockedBookBtn: "Serial Closed (Locked)",
         openFindBtn: "Find Ticket",
         bookFormTitle: "Book Serial",
         closeBtn: "✕ Close",
@@ -1229,7 +1271,7 @@
         saveEditBtn: "Save Changes",
         noInternetErr: "No internet connection. Please connect and try again.",
         invalidPhoneErr: "Enter a valid 11-digit mobile number (01XXXXXXXXX).",
-        bookingClosedErr: "Serial is currently OFF.",
+        bookingClosedErr: "Serial is currently closed (Locked).",
         alreadyDeviceErr: "A serial has already been booked from this device today.",
         alreadyPhoneErr: "A serial has already been booked with this phone number today.",
         bookedOkMsg: "Serial booked successfully.",
@@ -1247,27 +1289,39 @@
       notice: "",
       bookingOpen: true,
       waitingCount: 0,
-      alertTick: 0,
+      bellSeq: 0,
       chimeSeconds: 3,
       prevCallingId: "",
       prevSerial: 0,
       prevPrioritySerial: 0
     };
-    let prevAlertTick = 0;
+    let lastKnownBellSeq = null;
     let bookingsMap = {};
     let staffListener = null;
     let isConnected = navigator.onLine;
     let loginMode = "staff";
     let authReady = false;
     let sharedAudioCtx = null;
+    let soundReady = false;
 
-    function unlockAudioContext() {
+    function updateSoundPillUI() {
+      const pill = document.getElementById("soundStatusBtn");
+      if (!pill) return;
+      pill.classList.toggle("ready", soundReady);
+      pill.textContent = soundReady ? TEXT[lang].soundReadyText : TEXT[lang].soundTapHint;
+    }
+
+    async function unlockAudioContext() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
         if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
         if (sharedAudioCtx.state === "suspended") {
-          sharedAudioCtx.resume();
+          await sharedAudioCtx.resume();
+        }
+        if (sharedAudioCtx.state === "running") {
+          soundReady = true;
+          updateSoundPillUI();
         }
         return sharedAudioCtx;
       } catch (_) {
@@ -1275,12 +1329,18 @@
       }
     }
 
-    document.addEventListener("pointerdown", unlockAudioContext, { passive: true });
-    document.addEventListener("keydown", unlockAudioContext, { passive: true });
+    document.addEventListener("pointerdown", () => { unlockAudioContext(); }, { passive: true });
+    document.addEventListener("touchstart", () => { unlockAudioContext(); }, { passive: true });
+    document.addEventListener("keydown", () => { unlockAudioContext(); }, { passive: true });
 
-    function playLoudBellBuzz(durationSec = 3) {
+    document.getElementById("soundStatusBtn").addEventListener("click", async () => {
+      await unlockAudioContext();
+      playLoudBellBuzz(1);
+    });
+
+    async function playLoudBellBuzz(durationSec = 3) {
       const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
-      const ctx = unlockAudioContext();
+      const ctx = await unlockAudioContext();
       if (!ctx) return;
 
       try {
@@ -1300,7 +1360,7 @@
             osc.type = idx === 0 ? "triangle" : "sine";
             osc.frequency.setValueAtTime(freq, t0);
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.26, t0 + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1338,9 +1398,10 @@
     }
 
     async function emitLoudBellAll() {
-      unlockAudioContext();
-      const nextTick = (Number(liveInfo.alertTick) || 0) + 1;
-      await update(ref(db, "chamber2/live"), { alertTick: nextTick });
+      await unlockAudioContext();
+      const nextSeq = (Number(liveInfo.bellSeq) || 0) + 1;
+      lastKnownBellSeq = nextSeq;
+      await update(ref(db, "chamber2/live"), { bellSeq: nextSeq, alertTick: nextSeq });
       playLoudBellBuzz(liveInfo.chimeSeconds);
       triggerBuzzVisualAll();
     }
@@ -1397,6 +1458,7 @@
         const k = el.getAttribute("data-i18n-placeholder");
         if (TEXT[nextLang][k]) el.setAttribute("placeholder", TEXT[nextLang][k]);
       });
+      updateSoundPillUI();
       renderPublicLive();
       if (activeTicket) renderTicketView(activeTicket);
       if (auth.currentUser && Object.values(ROLES).includes(auth.currentUser.uid)) {
@@ -1458,6 +1520,7 @@
       localStorage.removeItem(`mp_t_${TODAY}`);
       document.getElementById("openBookBtn").classList.remove("hidden");
       document.getElementById("ticketSection").classList.add("hidden");
+      renderPublicLive();
     }
 
     document.getElementById("openBookBtn").addEventListener("click", () => {
@@ -1465,6 +1528,10 @@
       hidePublicMsg();
       if (!navigator.onLine) {
         showPublicMsg(TEXT[lang].noInternetErr, true);
+        return;
+      }
+      if (liveInfo.bookingOpen === false) {
+        showPublicMsg(TEXT[lang].bookingClosedErr, true);
         return;
       }
       if (activeTicket) {
@@ -1535,19 +1602,36 @@
       adminBadge.textContent = isOn ? TEXT[lang].serialOn : TEXT[lang].serialOff;
       adminBadge.className = `badge ${isOn ? "b-paid" : "b-absent"}`;
 
+      const openBookBtn = document.getElementById("openBookBtn");
+      const bookBtnIcon = document.getElementById("bookBtnIcon");
+      const bookBtnLabel = document.getElementById("bookBtnLabel");
+
+      if (isOn) {
+        openBookBtn.disabled = false;
+        openBookBtn.className = "btn btn-primary";
+        bookBtnIcon.innerHTML = "";
+        bookBtnLabel.textContent = TEXT[lang].openBookBtn;
+      } else {
+        openBookBtn.disabled = true;
+        openBookBtn.className = "btn btn-locked";
+        bookBtnIcon.innerHTML = LOCK_SVG;
+        bookBtnLabel.textContent = TEXT[lang].lockedBookBtn;
+        document.getElementById("bookModal").classList.add("hidden");
+      }
+
       document.getElementById("submitBookBtn").disabled = !isOn;
     }
 
     onValue(ref(db, "chamber2/live"), (snap) => {
       const v = snap.val() || {};
-      const nextAlertTick = Number(v.alertTick) || Number(v.lastDoneTick) || Number(v.bellAlertTick) || 0;
+      const incomingSeq = Number(v.bellSeq ?? v.alertTick ?? 0);
       const sec = [1, 2, 3].includes(Number(v.chimeSeconds)) ? Number(v.chimeSeconds) : 3;
 
-      if (prevAlertTick > 0 && nextAlertTick > prevAlertTick) {
+      if (lastKnownBellSeq !== null && incomingSeq > lastKnownBellSeq) {
         playLoudBellBuzz(sec);
         triggerBuzzVisualAll();
       }
-      prevAlertTick = nextAlertTick;
+      lastKnownBellSeq = incomingSeq;
 
       liveInfo = {
         currentSerial: v.currentSerial || 0,
@@ -1555,12 +1639,18 @@
         notice: v.notice || "",
         bookingOpen: v.bookingOpen !== false,
         waitingCount: v.waitingCount || 0,
-        alertTick: nextAlertTick,
+        bellSeq: incomingSeq,
         chimeSeconds: sec,
         prevCallingId: v.prevCallingId || "",
         prevSerial: v.prevSerial || 0,
         prevPrioritySerial: v.prevPrioritySerial || 0
       };
+
+      const undoBtn = document.getElementById("spUndoNextBtn");
+      if (undoBtn) {
+        undoBtn.disabled = !(liveInfo.prevCallingId || liveInfo.prevSerial > 0);
+      }
+
       renderPublicLive();
       if (document.activeElement !== document.getElementById("adminNoticeInput")) {
         document.getElementById("adminNoticeInput").value = liveInfo.notice;
@@ -1628,6 +1718,8 @@
           const bSnap = await get(ref(db, `chamber2/bookings/${TODAY}/${bId}`));
           if (bSnap.exists()) {
             lockDeviceBookingUI({ id: bId, ...bSnap.val() });
+          } else {
+            unlockDeviceBookingUI();
           }
         } else if (cached) {
           const parsed = JSON.parse(cached);
@@ -1721,6 +1813,7 @@
           isNewborn,
           phone,
           pin,
+          deviceFp: fp,
           payment: "pending",
           status: "waiting",
           createdAt: Date.now()
@@ -1740,7 +1833,7 @@
         errBox.textContent = formatErrorText(err);
         errBox.classList.add("show");
       } finally {
-        btn.disabled = false;
+        btn.disabled = liveInfo.bookingOpen === false;
       }
     });
 
@@ -1885,7 +1978,7 @@
     }
 
     async function callSpecificPatient(targetId) {
-      unlockAudioContext();
+      await unlockAudioContext();
       const all = listSorted();
       const item = bookingsMap[targetId];
       if (!item) return;
@@ -1914,7 +2007,7 @@
     }
 
     async function undoLastCall() {
-      unlockAudioContext();
+      await unlockAudioContext();
       const all = listSorted();
       const currentCalling = all.find((x) => x.status === "calling");
       const targetId = liveInfo.prevCallingId;
@@ -1930,11 +2023,17 @@
           payment: "paid"
         });
         await update(ref(db, "chamber2/live"), {
+          prevCallingId: "",
+          prevSerial: 0,
+          prevPrioritySerial: 0,
           currentSerial: prevItem.serial,
           prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
         });
       } else {
         await update(ref(db, "chamber2/live"), {
+          prevCallingId: "",
+          prevSerial: 0,
+          prevPrioritySerial: 0,
           currentSerial: liveInfo.prevSerial || 0,
           prioritySerial: liveInfo.prevPrioritySerial || 0
         });
@@ -1943,22 +2042,19 @@
     }
 
     async function completeInsidePatient() {
-      unlockAudioContext();
+      await unlockAudioContext();
       const all = listSorted();
       const inside = all.find((x) => x.status === "calling");
-      const nextTick = (Number(liveInfo.alertTick) || 0) + 1;
 
       if (inside) {
         await update(ref(db, `chamber2/bookings/${TODAY}/${inside.id}`), { status: "done" });
       }
 
       await update(ref(db, "chamber2/live"), {
-        prioritySerial: 0,
-        alertTick: nextTick
+        prioritySerial: 0
       });
       await updateWaitingTotal();
-      playLoudBellBuzz(liveInfo.chimeSeconds);
-      triggerBuzzVisualAll();
+      await emitLoudBellAll();
     }
 
     function renderOverviewModal() {
@@ -2031,7 +2127,8 @@
           !q ||
           item.name.toLowerCase().includes(q) ||
           String(item.serial).includes(q) ||
-          (item.phone && item.phone.includes(q))
+          (item.phone && item.phone.includes(q)) ||
+          (item.pin && item.pin.includes(q))
         );
 
         document.getElementById("cashierList").innerHTML = rows.map((item) => `
@@ -2249,12 +2346,17 @@
           const ok = confirm(lang === "bn" ? `#${item.serial} (${item.name}) মুছে ফেলবেন?` : `Remove #${item.serial} (${item.name})?`);
           if (!ok) return;
           await remove(ref(db, `chamber2/bookings/${TODAY}/${id}`));
+          const cleanups = [];
           if (item.phone && /^01[3-9]\d{8}$/.test(item.phone)) {
-            await Promise.all([
+            cleanups.push(
               remove(ref(db, `chamber2/locks/${TODAY}/phones/${item.phone}`)),
               remove(ref(db, `chamber2/ticketLookup/${TODAY}/${item.phone}`))
-            ]);
+            );
           }
+          if (item.deviceFp) {
+            cleanups.push(remove(ref(db, `chamber2/locks/${TODAY}/devices/${item.deviceFp}`)));
+          }
+          if (cleanups.length > 0) await Promise.all(cleanups);
           await updateWaitingTotal();
         } else if (op === "call") {
           await callSpecificPatient(id);
@@ -2337,7 +2439,7 @@
         await update(ref(db, "chamber2/live"), { bookingOpen: nextState });
         showAdminMsg(nextState
           ? (lang === "bn" ? "সিরিয়াল চালু (ON) করা হয়েছে।" : "Serial is now ON.")
-          : (lang === "bn" ? "সিরিয়াল বন্ধ (OFF) করা হয়েছে।" : "Serial is now OFF."));
+          : (lang === "bn" ? "সিরিয়াল বন্ধ (Locked) করা হয়েছে।" : "Serial is now OFF (Locked)."));
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
       }
@@ -2420,6 +2522,15 @@
       if (!ok) return;
       try {
         await remove(ref(db, "chamber2"));
+        await set(ref(db, "chamber2/live"), {
+          currentSerial: 0,
+          prioritySerial: 0,
+          waitingCount: 0,
+          bookingOpen: true,
+          notice: "",
+          bellSeq: 0,
+          chimeSeconds: 3
+        });
         unlockDeviceBookingUI();
         showAdminMsg(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা মুছে ফেলা হয়েছে।" : "All server data deleted.");
       } catch (err) {
