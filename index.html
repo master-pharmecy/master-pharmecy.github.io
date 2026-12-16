@@ -111,6 +111,32 @@
       gap: 8px;
     }
 
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(20deg) scale(1.12); }
+      40% { transform: rotate(-18deg) scale(1.12); }
+      60% { transform: rotate(14deg) scale(1.06); }
+      80% { transform: rotate(-12deg) scale(1.06); }
+    }
+
+    .ring-bell-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 17px;
+      animation: bellSwing 0.5s ease-in-out infinite;
+    }
+
+    .ring-bell-badge.show {
+      display: inline-flex;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -132,6 +158,7 @@
     }
 
     .btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -148,7 +175,7 @@
       background: var(--locked-bg);
       color: var(--locked-text);
       border-color: #cbd5e1;
-      opacity: 0.92;
+      opacity: 0.95;
     }
 
     .btn-outline {
@@ -186,6 +213,18 @@
       background: var(--danger-bg);
     }
 
+    .btn-prayer {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .btn-prayer.active {
+      background: #92400e;
+      color: #ffffff;
+      border-color: #92400e;
+    }
+
     .banner-wrap {
       width: 100%;
       border-radius: var(--radius);
@@ -210,6 +249,12 @@
       margin-bottom: 16px;
     }
 
+    @media (max-width: 560px) {
+      .live-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .live-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -230,6 +275,46 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.15;
       margin-top: 4px;
+    }
+
+    .coming-up-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.25;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .status-frame-box {
+      border: 1.5px solid #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .status-frame-box.prayer-frame {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .status-frame-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .status-frame-box.prayer-frame .status-frame-title {
+      color: #92400e;
+    }
+
+    .status-frame-sub {
+      font-size: 14px;
+      color: var(--muted);
     }
 
     .notice-box {
@@ -270,22 +355,6 @@
       padding: 20px;
       margin-bottom: 18px;
       box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
-    }
-
-    @keyframes loudBuzz {
-      0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
-      15% { transform: translateX(-7px); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0.25); }
-      30% { transform: translateX(7px); box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
-      45% { transform: translateX(-6px); }
-      60% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
-      90% { transform: translateX(4px); }
-    }
-
-    .buzzing {
-      animation: loudBuzz 0.55s ease 5;
-      border-color: var(--danger) !important;
-      background: var(--danger-bg) !important;
     }
 
     .panel-head {
@@ -390,10 +459,24 @@
     .msg-err { background: var(--danger-bg); border: 1px solid #fca5a5; color: var(--danger); font-weight: 700; }
     .msg-ok { background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary); font-weight: 600; }
 
-    .ticket-box {
-      border: 2px solid var(--primary);
+    .ticket-card-shell {
       border-radius: 12px;
-      padding: 18px;
+      background: transparent;
+    }
+
+    .ticket-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .ticket-box.exporting {
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 28px;
       background: #ffffff;
     }
 
@@ -401,52 +484,71 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px dashed #cbd5e1;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .ticket-brand-mini {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .ticket-serial-big {
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
       font-family: 'Inter', sans-serif;
       line-height: 1;
+      letter-spacing: -0.02em;
     }
 
     .ticket-pin-box {
       text-align: right;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
     }
 
     .nb-tag {
       display: inline-block;
-      background: var(--danger);
-      color: #ffffff;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .ticket-rows {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 14px;
-      margin-bottom: 14px;
+      gap: 14px 16px;
+      font-size: 15px;
     }
 
     .ticket-rows span {
       display: block;
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .ticket-rows strong {
+      font-weight: 700;
+      color: var(--text);
     }
 
     .badge {
@@ -545,6 +647,40 @@
       gap: 6px;
     }
 
+    .admin-toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .admin-toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-toggle-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-toggle-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
     .footer {
       margin-top: 32px;
       padding-top: 18px;
@@ -629,6 +765,7 @@
         <div class="site-brand" data-i18n="brandName">মাস্টার ফার্মেসী</div>
       </div>
       <div class="header-controls">
+        <span class="ring-bell-badge" id="ringBellIndicator" aria-hidden="true">🔔</span>
         <button class="btn btn-outline btn-sm" id="langBtn" type="button">English</button>
         <button class="btn btn-danger-outline btn-sm hidden" id="logoutBtn" type="button" data-i18n="logout">লগআউট</button>
       </div>
@@ -639,63 +776,77 @@
         <img id="bannerImg" class="banner-img" src="banner.png" alt="Master Pharmacy" />
       </section>
 
-      <div class="live-strip">
-        <div class="live-box">
-          <div class="live-lbl" data-i18n="runningSerialLbl">বর্তমান চলমান সিরিয়াল</div>
-          <div class="live-num" id="runningSerialVal">--</div>
-        </div>
-        <div class="live-box">
-          <div class="live-lbl" data-i18n="waitingLbl">অপেক্ষমান রোগী</div>
-          <div class="live-num" id="waitingVal">0</div>
-        </div>
+      <div id="serverOffCard" class="status-frame-box hidden">
+        <div class="status-frame-title" data-i18n="serverUpdatingTitle">Website is updating, we will be back soon</div>
+        <div class="status-frame-sub" data-i18n="serverUpdatingSub">ওয়েবসাইট আপডেট করা হচ্ছে, আমরা শীঘ্রই ফিরে আসছি।</div>
       </div>
 
-      <div class="notice-box">
-        <div class="notice-title" data-i18n="noticeTitle">নোটিশ</div>
-        <div id="noticeVal">লোড হচ্ছে...</div>
-      </div>
-
-      <div id="publicMsg" class="msg-box"></div>
-
-      <div class="action-bar" id="publicActionBar">
-        <button class="btn btn-primary" id="openBookBtn" type="button">
-          <span id="bookBtnIcon"></span>
-          <span id="bookBtnLabel" data-i18n="openBookBtn">সিরিয়াল বুক করুন</span>
-        </button>
-        <button class="btn btn-outline" id="openFindBtn" type="button" data-i18n="openFindBtn">টিকেট দেখুন</button>
-      </div>
-
-      <section class="panel-card hidden" id="ticketSection">
-        <div class="panel-head">
-          <h2 class="panel-title" data-i18n="ticketTitle">আপনার ডিজিটাল সিরিয়াল টিকেট</h2>
-          <span class="badge b-paid" data-i18n="deviceLockedTag">এই ডিভাইসে সংরক্ষিত</span>
+      <div id="publicNormalView">
+        <div id="prayerBreakCard" class="status-frame-box prayer-frame hidden">
+          <div class="status-frame-title" data-i18n="prayerBreakTitle">Praying break, please wait</div>
+          <div class="status-frame-sub" data-i18n="prayerBreakSub">নামাজের বিরতি চলছে, অনুগ্রহ করে অপেক্ষা করুন।</div>
         </div>
 
-        <div class="ticket-box" id="ticketCaptureArea">
-          <div class="ticket-top">
-            <div>
-              <div style="font-size:12px;color:#475569;" data-i18n="serialNoLbl">সিরিয়াল নম্বর</div>
-              <div class="ticket-serial-big" id="tkSerial">#--</div>
-            </div>
-            <div class="ticket-pin-box">
-              <div style="font-size:11px;color:#475569;" data-i18n="pinLbl">পিন কোড</div>
-              <div id="tkPin">----</div>
-            </div>
+        <div class="live-strip">
+          <div class="live-box">
+            <div class="live-lbl" data-i18n="runningSerialLbl">বর্তমান চলমান সিরিয়াল</div>
+            <div class="live-num" id="runningSerialVal">--</div>
+          </div>
+          <div class="live-box">
+            <div class="live-lbl" data-i18n="comingUpLbl">আসছেন পরবর্তী সিরিয়াল</div>
+            <div class="coming-up-val" id="comingUpVal">--</div>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="notice-title" data-i18n="noticeTitle">নোটিশ</div>
+          <div id="noticeVal">লোড হচ্ছে...</div>
+        </div>
+
+        <div id="publicMsg" class="msg-box"></div>
+
+        <div class="action-bar" id="publicActionBar">
+          <button class="btn btn-primary" id="openBookBtn" type="button">
+            <span id="bookBtnIcon"></span>
+            <span id="bookBtnLabel" data-i18n="openBookBtn">সিরিয়াল বুক করুন</span>
+          </button>
+          <button class="btn btn-outline" id="openFindBtn" type="button" data-i18n="openFindBtn">টিকেট দেখুন</button>
+        </div>
+
+        <section class="panel-card hidden" id="ticketSection">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="ticketTitle">আপনার ডিজিটাল সিরিয়াল টিকেট</h2>
+            <span class="badge b-paid" data-i18n="deviceLockedTag">এই ডিভাইসে সংরক্ষিত</span>
           </div>
 
-          <div id="tkNewbornBadge" class="nb-tag hidden" data-i18n="nbBadge">★ নবজাতক অগ্রাধিকার (০–৩০ দিন)</div>
+          <div class="ticket-card-shell">
+            <div class="ticket-box" id="ticketCaptureArea">
+              <div class="ticket-top">
+                <div>
+                  <div class="ticket-brand-mini" data-i18n="brandName">মাস্টার ফার্মেসী</div>
+                  <div class="ticket-serial-big" id="tkSerial">#--</div>
+                </div>
+                <div class="ticket-pin-box">
+                  <div style="font-size:11px;font-weight:600;color:#64748b;" data-i18n="pinLbl">পিন কোড</div>
+                  <div id="tkPin">----</div>
+                </div>
+              </div>
 
-          <div class="ticket-rows">
-            <div><span data-i18n="tkNameLbl">নাম</span><strong id="tkName">-</strong></div>
-            <div><span data-i18n="tkAgeLbl">বয়স</span><strong id="tkAge">-</strong></div>
-            <div><span data-i18n="tkPhoneLbl">মোবাইল</span><strong id="tkPhone">-</strong></div>
-            <div><span data-i18n="tkDateLbl">তারিখ</span><strong id="tkDate">-</strong></div>
-            <div style="grid-column:span 2;"><span data-i18n="tkStatusLbl">অবস্থা</span><div id="tkStatus"></div></div>
+              <div id="tkNewbornBadge" class="nb-tag hidden" data-i18n="nbBadge">★ নবজাতক অগ্রাধিকার (০–৩০ দিন)</div>
+
+              <div class="ticket-rows">
+                <div><span data-i18n="tkNameLbl">নাম</span><strong id="tkName">-</strong></div>
+                <div><span data-i18n="tkAgeLbl">বয়স</span><strong id="tkAge">-</strong></div>
+                <div><span data-i18n="tkPhoneLbl">মোবাইল</span><strong id="tkPhone">-</strong></div>
+                <div><span data-i18n="tkDateLbl">তারিখ</span><strong id="tkDate">-</strong></div>
+                <div style="grid-column:span 2;"><span data-i18n="tkStatusLbl">অবস্থা</span><div id="tkStatus"></div></div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="savePngBtn" type="button" style="width:100%;margin-top:14px;" data-i18n="savePngBtn">টিকেট ডাউনলোড (PNG)</button>
           </div>
-
-          <button class="btn btn-primary" id="savePngBtn" type="button" style="width:100%;" data-i18n="savePngBtn">টিকেট ডাউনলোড (PNG)</button>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
 
     <div id="staffArea" class="hidden">
@@ -754,26 +905,11 @@
           <span class="badge b-calling" id="serialPanelBadge">--</span>
         </div>
 
-        <div id="serialBuzzBanner" class="msg-box msg-err" data-i18n="buzzAlertMsg">🔔 বেল অ্যালার্ট! সিরিয়াল অবস্থা চেক করুন।</div>
-
-        <div class="spotlight-box">
-          <div class="spotlight-title" data-i18n="insideNowLbl">ভেতরে আছেন (Inside Now)</div>
-          <div class="spotlight-main" id="spInsideText">--</div>
-          <div style="margin-top:6px;font-size:13px;color:var(--muted);">
-            <strong data-i18n="nextUpLbl">পরবর্তী সিরিয়াল (Next):</strong> <span id="spNextText">--</span>
-          </div>
-        </div>
-
         <div class="row-btns" style="margin-bottom:16px;">
           <button class="btn btn-primary" id="spCallNextBtn" type="button" data-i18n="callNextBtn">পরবর্তী রোগী ডাকুন</button>
-          <button class="btn btn-outline" id="spUndoNextBtn" type="button" disabled data-i18n="undoNextBtn">ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)</button>
         </div>
 
-        <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
-        <div class="list-stack" id="spFullList" style="margin-bottom:18px;"></div>
-
-        <div style="font-weight:700;margin-bottom:8px;color:var(--danger);" data-i18n="absentQueueHead">অনুপস্থিত রোগী</div>
-        <div class="list-stack" id="spAbsentList"></div>
+        <div class="list-stack" id="spFullList"></div>
       </div>
 
       <div id="doctorPanel" class="panel-card hidden">
@@ -793,34 +929,51 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" id="docCompleteBtn" type="button" style="width:100%;margin-bottom:16px;" data-i18n="doneBtn">সম্পন্ন করুন (Complete)</button>
+        <div class="row-btns" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="docNextPatientBtn" type="button" style="flex:1 1 150px;" data-i18n="docNextBtn">পরবর্তী রোগী (Next)</button>
+          <button class="btn btn-outline" id="docCompleteBtn" type="button" data-i18n="doneBtn">সম্পন্ন (Complete)</button>
+          <button class="btn btn-outline" id="docUndoBtn" type="button" disabled data-i18n="undoBtn">Undo</button>
+          <button class="btn btn-outline" id="docBellBtn" type="button" data-i18n="bellBtn">🔔 Bell</button>
+          <button class="btn btn-prayer" id="docPrayerBtn" type="button" data-i18n="prayerBtn">Prayer Time</button>
+        </div>
 
-        <div style="font-weight:700;margin-bottom:8px;" data-i18n="fullListLbl">সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)</div>
         <div class="list-stack" id="docFullList"></div>
       </div>
 
       <div id="adminPanel" class="panel-card hidden">
         <div class="panel-head">
           <h2 class="panel-title" style="color:var(--danger);" data-i18n="adminPanelTitle">Admin Panel</h2>
-          <span class="badge" id="adminSerialStateBadge">--</span>
         </div>
 
         <div id="adminMsg" class="msg-box"></div>
 
-        <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
-          <div style="font-weight:700;margin-bottom:8px;" data-i18n="serialControlHead">সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ</div>
-          <button class="btn btn-primary" id="adminToggleSerialBtn" type="button" data-i18n="toggleBookingBtn">সিরিয়াল চালু / বন্ধ করুন</button>
+        <div class="admin-toggle-grid">
+          <div class="admin-toggle-box">
+            <div class="admin-toggle-head">
+              <span data-i18n="serverControlHead">সার্ভার চালু / বন্ধ</span>
+              <span class="badge" id="adminServerStateBadge">--</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="adminToggleServerBtn" type="button" data-i18n="toggleServerBtn">Server ON / OFF</button>
+          </div>
+
+          <div class="admin-toggle-box">
+            <div class="admin-toggle-head">
+              <span data-i18n="serialControlHead">সিরিয়াল বুকিং</span>
+              <span class="badge" id="adminSerialStateBadge">--</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="adminToggleSerialBtn" type="button" data-i18n="toggleSerialBtn">Serial ON / OFF</button>
+          </div>
         </div>
 
         <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
-          <label for="adminChimeSec" data-i18n="chimeDurLbl">নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)</label>
+          <label for="adminChimeSec" data-i18n="chimeDurLbl">রিং সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)</label>
           <div style="display:flex;gap:8px;align-items:center;">
             <select id="adminChimeSec" style="max-width:190px;">
               <option value="1" data-i18n="sec1">1 Second (১ সেকেন্ড)</option>
               <option value="2" data-i18n="sec2">2 Seconds (২ সেকেন্ড)</option>
               <option value="3" selected data-i18n="sec3">3 Seconds (৩ সেকেন্ড)</option>
             </select>
-            <button class="btn btn-outline btn-sm" id="adminSaveChimeBtn" type="button" data-i18n="saveChimeBtn">সাউন্ড সেভ</button>
+            <button class="btn btn-outline btn-sm" id="adminSaveChimeBtn" type="button" data-i18n="saveChimeBtn">সেভ</button>
           </div>
         </div>
 
@@ -830,30 +983,12 @@
         </div>
         <button class="btn btn-primary btn-sm" id="adminSaveNoticeBtn" type="button" style="margin-bottom:20px;" data-i18n="saveNoticeBtn">নোটিশ সেভ করুন</button>
 
-        <div style="display:grid;gap:12px;">
-          <div class="list-row">
-            <div>
-              <strong data-i18n="delTodayTitle">আজকের সব বুকিং ও লক মুছুন</strong>
-              <div style="font-size:13px;color:#475569;" id="adminTodayLabel"></div>
-            </div>
-            <button class="btn btn-danger btn-sm" id="delTodayBtn" type="button" data-i18n="delTodayBtn">আজকের ডাটা ডিলিট</button>
+        <div class="list-row nb-row">
+          <div>
+            <strong style="color:var(--danger);" data-i18n="delAllTitle">সার্ভার ডাটা ডিলিট</strong>
+            <div style="font-size:13px;color:#475569;" data-i18n="delAllSub">সব বুকিং, কাউন্টার, লক ও নোটিশ মুছে যাবে</div>
           </div>
-
-          <div class="list-row">
-            <div style="flex:1 1 200px;">
-              <strong data-i18n="delDateTitle">নির্দিষ্ট তারিখের ডাটা মুছুন</strong>
-              <input type="date" id="adminDateInput" style="margin-top:6px;" />
-            </div>
-            <button class="btn btn-danger-outline btn-sm" id="delByDateBtn" type="button" data-i18n="delDateBtn">তারিখ অনুযায়ী ডিলিট</button>
-          </div>
-
-          <div class="list-row nb-row">
-            <div>
-              <strong style="color:var(--danger);" data-i18n="delAllTitle">সম্পূর্ণ সার্ভার ডাটা মুছুন</strong>
-              <div style="font-size:13px;color:#475569;" data-i18n="delAllSub">সব তারিখের বুকিং, কাউন্টার, লক ও নোটিশ স্থায়ীভাবে মুছে যাবে</div>
-            </div>
-            <button class="btn btn-danger btn-sm" id="delAllBtn" type="button" data-i18n="delAllBtn">সব ডাটা ডিলিট</button>
-          </div>
+          <button class="btn btn-danger btn-sm" id="delAllBtn" type="button" data-i18n="delAllBtn">ডাটা ডিলিট</button>
         </div>
       </div>
     </div>
@@ -978,7 +1113,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="editPhone" data-i18n="optPhoneLbl">মোবাইল নম্বর</label>
+          <label for="editPhone" data-i18n="optPhoneLbl">মোবাইল নম্বর (ঐচ্ছিক)</label>
           <input type="tel" id="editPhone" maxlength="11" />
         </div>
         <button class="btn btn-primary" type="submit" style="width:100%;" data-i18n="saveEditBtn">পরিবর্তন সেভ করুন</button>
@@ -1057,11 +1192,15 @@
         offlineBanner: "কোনো ইন্টারনেট সংযোগ নেই! অনুগ্রহ করে ইন্টারনেট চালু করুন।",
         brandName: "মাস্টার ফার্মেসী",
         logout: "লগআউট",
-        serialOn: "চালু (ON)",
-        serialOff: "বন্ধ (OFF)",
+        stateOn: "ON",
+        stateOff: "OFF",
+        serverUpdatingTitle: "Website is updating, we will be back soon",
+        serverUpdatingSub: "ওয়েবসাইট আপডেট করা হচ্ছে, আমরা শীঘ্রই ফিরে আসছি।",
+        prayerBreakTitle: "Praying break, please wait",
+        prayerBreakSub: "নামাজের বিরতি চলছে, অনুগ্রহ করে অপেক্ষা করুন।",
         noticeTitle: "নোটিশ",
         runningSerialLbl: "বর্তমান চলমান সিরিয়াল",
-        waitingLbl: "অপেক্ষমান রোগী",
+        comingUpLbl: "আসছেন পরবর্তী সিরিয়াল",
         openBookBtn: "সিরিয়াল বুক করুন",
         lockedBookBtn: "সিরিয়াল বন্ধ (Locked)",
         openFindBtn: "টিকেট দেখুন",
@@ -1079,7 +1218,6 @@
         submitBookBtn: "সিরিয়াল নিন",
         ticketTitle: "আপনার ডিজিটাল সিরিয়াল টিকেট",
         deviceLockedTag: "এই ডিভাইসে সংরক্ষিত",
-        serialNoLbl: "সিরিয়াল নম্বর",
         pinLbl: "পিন কোড",
         nbBadge: "★ নবজাতক অগ্রাধিকার (০–৩০ দিন)",
         tkNameLbl: "নাম",
@@ -1104,27 +1242,25 @@
         insideNowLbl: "ভেতরে আছেন (Inside Now)",
         nextUpLbl: "পরবর্তী সিরিয়াল (Next)",
         callNextBtn: "পরবর্তী রোগী ডাকুন",
-        undoNextBtn: "ভুলবশত চাপলে পূর্বের সিরিয়াল (Undo)",
-        buzzAlertMsg: "🔔 বেল অ্যালার্ট! সিরিয়াল অবস্থা চেক করুন।",
-        serialControlHead: "সিরিয়াল চালু / বন্ধ নিয়ন্ত্রণ",
-        toggleBookingBtn: "সিরিয়াল চালু / বন্ধ করুন",
-        chimeDurLbl: "নোটিফিকেশন সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
+        docNextBtn: "পরবর্তী রোগী (Next)",
+        doneBtn: "সম্পন্ন (Complete)",
+        undoBtn: "Undo",
+        bellBtn: "🔔 Bell",
+        prayerBtn: "Prayer Time",
+        serverControlHead: "সার্ভার চালু / বন্ধ",
+        toggleServerBtn: "Server ON / OFF",
+        serialControlHead: "সিরিয়াল বুকিং",
+        toggleSerialBtn: "Serial ON / OFF",
+        chimeDurLbl: "রিং সাউন্ড সময় (১, ২ বা ৩ সেকেন্ড)",
         sec1: "1 Second (১ সেকেন্ড)",
         sec2: "2 Seconds (২ সেকেন্ড)",
         sec3: "3 Seconds (৩ সেকেন্ড)",
-        saveChimeBtn: "সাউন্ড সেভ",
+        saveChimeBtn: "সেভ",
         noticeInputLbl: "নোটিশ আপডেট করুন",
         saveNoticeBtn: "নোটিশ সেভ করুন",
-        fullListLbl: "সম্পূর্ণ তালিকা (০–৩০ দিন নবজাতক প্রথম অগ্রাধিকার)",
-        absentQueueHead: "অনুপস্থিত রোগী",
-        doneBtn: "সম্পন্ন করুন (Complete)",
-        delTodayTitle: "আজকের সব বুকিং ও লক মুছুন",
-        delTodayBtn: "আজকের ডাটা ডিলিট",
-        delDateTitle: "নির্দিষ্ট তারিখের ডাটা মুছুন",
-        delDateBtn: "তারিখ অনুযায়ী ডিলিট",
-        delAllTitle: "সম্পূর্ণ সার্ভার ডাটা মুছুন",
-        delAllSub: "সব তারিখের বুকিং, কাউন্টার, লক ও নোটিশ স্থায়ীভাবে মুছে যাবে",
-        delAllBtn: "সব ডাটা ডিলিট",
+        delAllTitle: "সার্ভার ডাটা ডিলিট",
+        delAllSub: "সব বুকিং, কাউন্টার, লক ও নোটিশ মুছে যাবে",
+        delAllBtn: "ডাটা ডিলিট",
         poweredBy: "Powered By TeamFAMILY © 2026",
         staffLoginBtn: "স্টাফ লগইন",
         adminLoginBtn: "অ্যাডমিন লগইন",
@@ -1149,11 +1285,15 @@
         offlineBanner: "No internet connection! Please check your network.",
         brandName: "Master Pharmacy",
         logout: "Logout",
-        serialOn: "ON",
-        serialOff: "OFF",
+        stateOn: "ON",
+        stateOff: "OFF",
+        serverUpdatingTitle: "Website is updating, we will be back soon",
+        serverUpdatingSub: "Please check back in a few moments.",
+        prayerBreakTitle: "Praying break, please wait",
+        prayerBreakSub: "Consultation is paused for prayer break.",
         noticeTitle: "Notice",
         runningSerialLbl: "Running Serial",
-        waitingLbl: "Waiting Patients",
+        comingUpLbl: "Coming Up Next",
         openBookBtn: "Book Serial",
         lockedBookBtn: "Serial Closed (Locked)",
         openFindBtn: "Find Ticket",
@@ -1171,7 +1311,6 @@
         submitBookBtn: "Get Serial",
         ticketTitle: "Your Digital Serial Ticket",
         deviceLockedTag: "Saved on This Device",
-        serialNoLbl: "Serial Number",
         pinLbl: "PIN Code",
         nbBadge: "★ NEWBORN PRIORITY (0–30 DAYS)",
         tkNameLbl: "Name",
@@ -1196,27 +1335,25 @@
         insideNowLbl: "Inside Now",
         nextUpLbl: "Next Up",
         callNextBtn: "Call Next Patient",
-        undoNextBtn: "Undo Accidental Next",
-        buzzAlertMsg: "🔔 Bell Alert! Check Serial status.",
-        serialControlHead: "Serial ON / OFF Control",
-        toggleBookingBtn: "Toggle Serial ON / OFF",
-        chimeDurLbl: "Notification Sound Duration (1, 2, or 3 Seconds)",
+        docNextBtn: "Next Patient",
+        doneBtn: "Complete",
+        undoBtn: "Undo",
+        bellBtn: "🔔 Bell",
+        prayerBtn: "Prayer Time",
+        serverControlHead: "Server Status",
+        toggleServerBtn: "Server ON / OFF",
+        serialControlHead: "Serial Booking",
+        toggleSerialBtn: "Serial ON / OFF",
+        chimeDurLbl: "Ring Sound Duration (1, 2, or 3 Seconds)",
         sec1: "1 Second",
         sec2: "2 Seconds",
         sec3: "3 Seconds",
-        saveChimeBtn: "Save Sound",
+        saveChimeBtn: "Save",
         noticeInputLbl: "Update Live Notice",
         saveNoticeBtn: "Save Notice",
-        fullListLbl: "Full Patient List (0–30 Days Newborn First)",
-        absentQueueHead: "Absent Patients",
-        doneBtn: "Complete",
-        delTodayTitle: "Delete Today's Bookings & Locks",
-        delTodayBtn: "Delete Today",
-        delDateTitle: "Delete Data by Specific Date",
-        delDateBtn: "Delete Date",
-        delAllTitle: "Delete All Server Data",
-        delAllSub: "Permanently deletes all bookings, counters, locks, and notices",
-        delAllBtn: "Delete All Data",
+        delAllTitle: "Delete Server Data",
+        delAllSub: "Deletes all bookings, counters, locks, and notices",
+        delAllBtn: "Delete Data",
         poweredBy: "Powered By TeamFAMILY © 2026",
         staffLoginBtn: "Staff Login",
         adminLoginBtn: "Admin Login",
@@ -1244,16 +1381,22 @@
     let liveInfo = {
       currentSerial: 0,
       prioritySerial: 0,
+      upcomingNext: [],
       notice: "",
       bookingOpen: true,
+      serverOpen: true,
+      prayerBreak: false,
       waitingCount: 0,
       bellSeq: 0,
       chimeSeconds: 3,
-      prevCallingId: "",
-      prevSerial: 0,
-      prevPrioritySerial: 0
+      undoType: "",
+      undoPrevId: "",
+      undoNewId: "",
+      undoPrevSerial: 0,
+      undoPrevPriority: 0
     };
     let lastKnownBellSeq = null;
+    let bellHideTimer = null;
     let bookingsMap = {};
     let staffListener = null;
     let isConnected = navigator.onLine;
@@ -1285,72 +1428,60 @@
       if (document.visibilityState === "visible") initAndResumeAudio();
     });
 
-    async function playLoudBellBuzz(durationSec = 3) {
+    function showRingingBellIcon(durationSec = 3) {
+      const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
+      const badge = document.getElementById("ringBellIndicator");
+      if (!badge) return;
+      badge.classList.remove("show");
+      void badge.offsetWidth;
+      badge.classList.add("show");
+      if (bellHideTimer) clearTimeout(bellHideTimer);
+      bellHideTimer = setTimeout(() => {
+        badge.classList.remove("show");
+      }, clampedSec * 1000);
+    }
+
+    async function playRingSound(durationSec = 3) {
       const clampedSec = Math.min(3, Math.max(1, Number(durationSec) || 3));
       const ctx = await initAndResumeAudio();
-      if (!ctx) return;
+      if (!ctx || ctx.state !== "running") return;
 
       try {
-        const now = ctx.currentTime;
-        const cycles = clampedSec === 1 ? 2 : clampedSec === 2 ? 4 : 6;
-        const step = clampedSec / cycles;
+        const startAt = ctx.currentTime + 0.02;
+        const cycles = clampedSec === 1 ? 1 : clampedSec === 2 ? 2 : 3;
+        const cycleLen = clampedSec / cycles;
 
-        for (let i = 0; i < cycles; i++) {
-          const t0 = now + i * step;
-          const dur = Math.max(0.08, step * 0.72);
-          const f1 = i % 2 === 0 ? 1174.66 : 880;
-          const f2 = i % 2 === 0 ? 1567.98 : 1174.66;
-
-          [f1, f2].forEach((freq, idx) => {
+        for (let c = 0; c < cycles; c++) {
+          const base = startAt + c * cycleLen;
+          const tones = [
+            { freq: 987.77, offset: 0, dur: Math.min(0.28, cycleLen * 0.42) },
+            { freq: 1318.51, offset: Math.min(0.22, cycleLen * 0.36), dur: Math.min(0.45, cycleLen * 0.56) }
+          ];
+          tones.forEach((n) => {
+            const t0 = base + n.offset;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            osc.frequency.setValueAtTime(freq, t0);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, t0);
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.26, t0 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            gain.gain.exponentialRampToValueAtTime(0.24, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(t0);
-            osc.stop(t0 + dur + 0.02);
+            osc.stop(t0 + n.dur + 0.03);
           });
         }
       } catch (_) {}
     }
 
-    function triggerBuzzVisualAll() {
-      const targets = [
-        document.getElementById("serialPanel"),
-        document.getElementById("doctorPanel"),
-        document.getElementById("cashierPanel"),
-        document.querySelector(".live-strip")
-      ];
-      targets.forEach((el) => {
-        if (!el || el.classList.contains("hidden")) return;
-        el.classList.remove("buzzing");
-        void el.offsetWidth;
-        el.classList.add("buzzing");
-        setTimeout(() => el.classList.remove("buzzing"), 2800);
-      });
-
-      const banner = document.getElementById("serialBuzzBanner");
-      if (banner) {
-        banner.classList.add("show");
-        setTimeout(() => banner.classList.remove("show"), 3200);
-      }
-
-      if (navigator.vibrate) {
-        try { navigator.vibrate([220, 90, 220, 90, 260]); } catch (_) {}
-      }
-    }
-
-    async function emitLoudBellAll() {
+    async function emitRingAll() {
       await initAndResumeAudio();
       const nextSeq = (Number(liveInfo.bellSeq) || 0) + 1;
       lastKnownBellSeq = nextSeq;
-      await update(ref(db, "chamber2/live"), { bellSeq: nextSeq, alertTick: nextSeq });
-      playLoudBellBuzz(liveInfo.chimeSeconds);
-      triggerBuzzVisualAll();
+      await update(ref(db, "chamber2/live"), { bellSeq: nextSeq });
+      showRingingBellIcon(liveInfo.chimeSeconds);
+      playRingSound(liveInfo.chimeSeconds);
     }
 
     function getBdDate() {
@@ -1361,8 +1492,6 @@
     }
 
     const TODAY = getBdDate();
-    document.getElementById("adminTodayLabel").textContent = TODAY;
-    document.getElementById("adminDateInput").value = TODAY;
 
     function updateConnectionUI(online) {
       isConnected = online;
@@ -1476,7 +1605,7 @@
         showPublicMsg(TEXT[lang].noInternetErr, true);
         return;
       }
-      if (liveInfo.bookingOpen === false) {
+      if (liveInfo.bookingOpen === false || liveInfo.serverOpen === false) {
         showPublicMsg(TEXT[lang].bookingClosedErr, true);
         return;
       }
@@ -1539,20 +1668,41 @@
         ? liveInfo.prioritySerial
         : liveInfo.currentSerial;
       document.getElementById("runningSerialVal").textContent = mainNum > 0 ? `#${mainNum}` : "--";
-      document.getElementById("waitingVal").textContent = liveInfo.waitingCount || 0;
+
+      const upcomingList = Array.isArray(liveInfo.upcomingNext) ? liveInfo.upcomingNext.slice(0, 3) : [];
+      document.getElementById("comingUpVal").textContent = upcomingList.length > 0
+        ? upcomingList.map((n) => `#${n}`).join(" ")
+        : "--";
+
       document.getElementById("noticeVal").textContent =
         liveInfo.notice || (lang === "bn" ? "সর্বশেষ নোটিশ এখানে দেখানো হবে।" : "Latest chamber notice appears here.");
 
-      const isOn = liveInfo.bookingOpen !== false;
-      const adminBadge = document.getElementById("adminSerialStateBadge");
-      adminBadge.textContent = isOn ? TEXT[lang].serialOn : TEXT[lang].serialOff;
-      adminBadge.className = `badge ${isOn ? "b-paid" : "b-absent"}`;
+      const serverOn = liveInfo.serverOpen !== false;
+      const bookingOn = liveInfo.bookingOpen !== false;
+      const prayerOn = liveInfo.prayerBreak === true;
+
+      document.getElementById("serverOffCard").classList.toggle("hidden", serverOn);
+      document.getElementById("publicNormalView").classList.toggle("hidden", !serverOn);
+      document.getElementById("prayerBreakCard").classList.toggle("hidden", !serverOn || !prayerOn);
+
+      const serverBadge = document.getElementById("adminServerStateBadge");
+      serverBadge.textContent = serverOn ? TEXT[lang].stateOn : TEXT[lang].stateOff;
+      serverBadge.className = `badge ${serverOn ? "b-paid" : "b-absent"}`;
+
+      const serialBadge = document.getElementById("adminSerialStateBadge");
+      serialBadge.textContent = bookingOn ? TEXT[lang].stateOn : TEXT[lang].stateOff;
+      serialBadge.className = `badge ${bookingOn ? "b-paid" : "b-absent"}`;
+
+      const prayerBtn = document.getElementById("docPrayerBtn");
+      if (prayerBtn) {
+        prayerBtn.classList.toggle("active", prayerOn);
+      }
 
       const openBookBtn = document.getElementById("openBookBtn");
       const bookBtnIcon = document.getElementById("bookBtnIcon");
       const bookBtnLabel = document.getElementById("bookBtnLabel");
 
-      if (isOn) {
+      if (bookingOn && serverOn) {
         openBookBtn.disabled = false;
         openBookBtn.className = "btn btn-primary";
         bookBtnIcon.innerHTML = "";
@@ -1565,36 +1715,41 @@
         document.getElementById("bookModal").classList.add("hidden");
       }
 
-      document.getElementById("submitBookBtn").disabled = !isOn;
+      document.getElementById("submitBookBtn").disabled = !(bookingOn && serverOn);
     }
 
     onValue(ref(db, "chamber2/live"), (snap) => {
       const v = snap.val() || {};
-      const incomingSeq = Number(v.bellSeq ?? v.alertTick ?? 0);
+      const incomingSeq = Number(v.bellSeq ?? 0);
       const sec = [1, 2, 3].includes(Number(v.chimeSeconds)) ? Number(v.chimeSeconds) : 3;
 
       if (lastKnownBellSeq !== null && incomingSeq > lastKnownBellSeq) {
-        playLoudBellBuzz(sec);
-        triggerBuzzVisualAll();
+        showRingingBellIcon(sec);
+        playRingSound(sec);
       }
       lastKnownBellSeq = incomingSeq;
 
       liveInfo = {
         currentSerial: v.currentSerial || 0,
         prioritySerial: v.prioritySerial || 0,
+        upcomingNext: Array.isArray(v.upcomingNext) ? v.upcomingNext : [],
         notice: v.notice || "",
         bookingOpen: v.bookingOpen !== false,
+        serverOpen: v.serverOpen !== false,
+        prayerBreak: v.prayerBreak === true,
         waitingCount: v.waitingCount || 0,
         bellSeq: incomingSeq,
         chimeSeconds: sec,
-        prevCallingId: v.prevCallingId || "",
-        prevSerial: v.prevSerial || 0,
-        prevPrioritySerial: v.prevPrioritySerial || 0
+        undoType: v.undoType || "",
+        undoPrevId: v.undoPrevId || "",
+        undoNewId: v.undoNewId || "",
+        undoPrevSerial: v.undoPrevSerial || 0,
+        undoPrevPriority: v.undoPrevPriority || 0
       };
 
-      const undoBtn = document.getElementById("spUndoNextBtn");
+      const undoBtn = document.getElementById("docUndoBtn");
       if (undoBtn) {
-        undoBtn.disabled = !(liveInfo.prevCallingId || liveInfo.prevSerial > 0);
+        undoBtn.disabled = !liveInfo.undoType;
       }
 
       renderPublicLive();
@@ -1686,7 +1841,7 @@
         return;
       }
 
-      if (liveInfo.bookingOpen === false) {
+      if (liveInfo.bookingOpen === false || liveInfo.serverOpen === false) {
         errBox.textContent = TEXT[lang].bookingClosedErr;
         errBox.classList.add("show");
         return;
@@ -1776,7 +1931,7 @@
         errBox.textContent = formatErrorText(err);
         errBox.classList.add("show");
       } finally {
-        btn.disabled = liveInfo.bookingOpen === false;
+        btn.disabled = !(liveInfo.bookingOpen !== false && liveInfo.serverOpen !== false);
       }
     });
 
@@ -1822,13 +1977,12 @@
 
     document.getElementById("savePngBtn").addEventListener("click", async () => {
       if (!activeTicket) return;
-      const btn = document.getElementById("savePngBtn");
       const area = document.getElementById("ticketCaptureArea");
-      btn.classList.add("hidden");
+      area.classList.add("exporting");
       try {
         const canvas = await html2canvas(area, {
           backgroundColor: "#ffffff",
-          scale: 2,
+          scale: 3,
           useCORS: true
         });
         const a = document.createElement("a");
@@ -1836,7 +1990,7 @@
         a.href = canvas.toDataURL("image/png");
         a.click();
       } catch (_) {}
-      btn.classList.remove("hidden");
+      area.classList.remove("exporting");
     });
 
     const loginModal = document.getElementById("loginModal");
@@ -1912,9 +2066,14 @@
       return [...waiting.filter((x) => x.isNewborn), ...waiting.filter((x) => !x.isNewborn)];
     }
 
-    async function updateWaitingTotal() {
-      const waiting = listSorted().filter((x) => x.payment === "paid" && x.status === "waiting").length;
-      await update(ref(db, "chamber2/live"), { waitingCount: waiting });
+    async function syncQueueBoard() {
+      const sorted = listSorted();
+      const queue = priorityQueue(sorted);
+      const nextThree = queue.slice(0, 3).map((x) => x.serial);
+      await update(ref(db, "chamber2/live"), {
+        waitingCount: queue.length,
+        upcomingNext: nextThree.length > 0 ? nextThree : null
+      });
     }
 
     async function callSpecificPatient(targetId) {
@@ -1936,49 +2095,16 @@
         payment: "paid"
       });
       await update(ref(db, "chamber2/live"), {
-        prevCallingId: currentCalling ? currentCalling.id : "",
-        prevSerial: currentCalling ? currentCalling.serial : (liveInfo.currentSerial || 0),
-        prevPrioritySerial: currentCalling && currentCalling.isNewborn ? currentCalling.serial : 0,
+        undoType: "next",
+        undoPrevId: currentCalling ? currentCalling.id : "",
+        undoNewId: targetId,
+        undoPrevSerial: currentCalling ? currentCalling.serial : (liveInfo.currentSerial || 0),
+        undoPrevPriority: currentCalling && currentCalling.isNewborn ? currentCalling.serial : 0,
         currentSerial: item.serial,
         prioritySerial: item.isNewborn ? item.serial : 0
       });
-      await updateWaitingTotal();
-      await emitLoudBellAll();
-    }
-
-    async function undoLastCall() {
-      await initAndResumeAudio();
-      const all = listSorted();
-      const currentCalling = all.find((x) => x.status === "calling");
-      const targetId = liveInfo.prevCallingId;
-
-      if (currentCalling) {
-        await update(ref(db, `chamber2/bookings/${TODAY}/${currentCalling.id}`), { status: "waiting" });
-      }
-
-      if (targetId && bookingsMap[targetId]) {
-        const prevItem = bookingsMap[targetId];
-        await update(ref(db, `chamber2/bookings/${TODAY}/${targetId}`), {
-          status: "calling",
-          payment: "paid"
-        });
-        await update(ref(db, "chamber2/live"), {
-          prevCallingId: "",
-          prevSerial: 0,
-          prevPrioritySerial: 0,
-          currentSerial: prevItem.serial,
-          prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
-        });
-      } else {
-        await update(ref(db, "chamber2/live"), {
-          prevCallingId: "",
-          prevSerial: 0,
-          prevPrioritySerial: 0,
-          currentSerial: liveInfo.prevSerial || 0,
-          prioritySerial: liveInfo.prevPrioritySerial || 0
-        });
-      }
-      await updateWaitingTotal();
+      await syncQueueBoard();
+      await emitRingAll();
     }
 
     async function completeInsidePatient() {
@@ -1991,10 +2117,52 @@
       }
 
       await update(ref(db, "chamber2/live"), {
+        undoType: inside ? "complete" : "",
+        undoPrevId: inside ? inside.id : "",
+        undoNewId: "",
+        undoPrevSerial: inside ? inside.serial : (liveInfo.currentSerial || 0),
+        undoPrevPriority: inside && inside.isNewborn ? inside.serial : 0,
         prioritySerial: 0
       });
-      await updateWaitingTotal();
-      await emitLoudBellAll();
+      await syncQueueBoard();
+      await emitRingAll();
+    }
+
+    async function doctorUndoAction() {
+      await initAndResumeAudio();
+      if (!liveInfo.undoType) return;
+
+      if (liveInfo.undoNewId && bookingsMap[liveInfo.undoNewId]) {
+        await update(ref(db, `chamber2/bookings/${TODAY}/${liveInfo.undoNewId}`), { status: "waiting" });
+      }
+
+      if (liveInfo.undoPrevId && bookingsMap[liveInfo.undoPrevId]) {
+        const prevItem = bookingsMap[liveInfo.undoPrevId];
+        await update(ref(db, `chamber2/bookings/${TODAY}/${liveInfo.undoPrevId}`), {
+          status: "calling",
+          payment: "paid"
+        });
+        await update(ref(db, "chamber2/live"), {
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0,
+          currentSerial: prevItem.serial,
+          prioritySerial: prevItem.isNewborn ? prevItem.serial : 0
+        });
+      } else {
+        await update(ref(db, "chamber2/live"), {
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0,
+          currentSerial: liveInfo.undoPrevSerial || 0,
+          prioritySerial: liveInfo.undoPrevPriority || 0
+        });
+      }
+      await syncQueueBoard();
     }
 
     function renderOverviewModal() {
@@ -2055,9 +2223,9 @@
       const fullOrdered = [
         ...(inside ? [inside] : []),
         ...queue,
-        ...all.filter((x) => x.status === "done" && (!inside || x.id !== inside.id)),
         ...all.filter((x) => x.status === "absent"),
-        ...all.filter((x) => x.payment !== "paid" && x.status === "waiting")
+        ...all.filter((x) => x.payment !== "paid" && x.status === "waiting"),
+        ...all.filter((x) => x.status === "done" && (!inside || x.id !== inside.id))
       ];
 
       if (uid === ROLES.CASHIER) {
@@ -2092,47 +2260,24 @@
 
       if (uid === ROLES.SERIAL) {
         document.getElementById("serialPanelBadge").textContent = inside ? `#${inside.serial}` : "--";
-        document.getElementById("spInsideText").textContent = inside
-          ? `#${inside.serial} — ${inside.name} (${formatAgeText(inside.ageYears, inside.ageMonths, inside.ageDays)})${inside.isNewborn ? " ★" : ""}`
-          : TEXT[lang].noOneInside;
-        document.getElementById("spNextText").textContent = nextPatient
-          ? `#${nextPatient.serial} — ${nextPatient.name} (${formatAgeText(nextPatient.ageYears, nextPatient.ageMonths, nextPatient.ageDays)})${nextPatient.isNewborn ? " ★" : ""}`
-          : "--";
 
-        const absents = all.filter((x) => x.status === "absent");
-        const activeList = all.filter((x) => x.status !== "absent");
-        const orderedDisplay = [
-          ...(inside ? [inside] : []),
-          ...queue,
-          ...activeList.filter((x) => x.status === "done" && (!inside || x.id !== inside.id)),
-          ...activeList.filter((x) => x.payment !== "paid" && x.status === "waiting")
-        ];
-
-        document.getElementById("spFullList").innerHTML = orderedDisplay.map((item) => `
+        document.getElementById("spFullList").innerHTML = fullOrdered.map((item) => `
           <div class="list-row ${item.isNewborn ? "nb-row" : ""} ${item.status === "calling" ? "inside-row" : ""}">
             <div>
               <strong>#${item.serial} — ${item.name}</strong>
               ${item.isNewborn ? `<span class="badge b-absent" style="margin-left:6px;">${lang === "bn" ? "০–৩০ দিন" : "0–30d"}</span>` : ""}
               ${statusBadgeHtml(item)}
-              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • PIN: ${item.pin}</div>
             </div>
             <div class="row-btns">
-              ${item.status !== "done" && item.status !== "calling"
-                ? `<button class="btn btn-primary btn-sm" data-op="call" data-id="${item.id}">${lang === "bn" ? "ডাকুন" : "Call"}</button>
-                   <button class="btn btn-danger-outline btn-sm" data-op="absent" data-id="${item.id}">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</button>`
+              ${item.payment === "paid" && item.status === "waiting"
+                ? `<button class="btn btn-primary btn-sm" data-op="call" data-id="${item.id}">${lang === "bn" ? "ডাকুন" : "Call"}</button>`
                 : ""}
-            </div>
-          </div>
-        `).join("");
-
-        document.getElementById("spAbsentList").innerHTML = absents.map((item) => `
-          <div class="list-row">
-            <div>
-              <strong>#${item.serial} — ${item.name}</strong>
-              <div style="font-size:13px;color:#475569;">${lang === "bn" ? "বয়স" : "Age"}: ${formatAgeText(item.ageYears, item.ageMonths, item.ageDays)} • PIN: ${item.pin}</div>
-            </div>
-            <div class="row-btns">
-              <button class="btn btn-outline btn-sm" data-op="requeue" data-id="${item.id}">${lang === "bn" ? "পুনরায় যুক্ত" : "Re-Queue"}</button>
+              ${item.status !== "done" && item.status !== "absent"
+                ? `<button class="btn btn-danger-outline btn-sm" data-op="absent" data-id="${item.id}">${lang === "bn" ? "অনুপস্থিত" : "Absent"}</button>`
+                : ""}
+              ${item.status === "absent"
+                ? `<button class="btn btn-outline btn-sm" data-op="requeue" data-id="${item.id}">${lang === "bn" ? "ফিরে এসেছেন" : "Present"}</button>`
+                : ""}
             </div>
           </div>
         `).join("");
@@ -2187,7 +2332,8 @@
       const ageYears = Math.max(0, Number(document.getElementById("wYears").value) || 0);
       const ageMonths = Math.max(0, Number(document.getElementById("wMonths").value) || 0);
       const ageDays = Math.max(0, Number(document.getElementById("wDays").value) || 0);
-      const phone = document.getElementById("wPhone").value.trim() || "No Phone";
+      const rawPhone = document.getElementById("wPhone").value.trim();
+      const phone = /^01[3-9]\d{8}$/.test(rawPhone) ? rawPhone : "-";
 
       try {
         const counterRef = ref(db, `chamber2/counters/${TODAY}`);
@@ -2218,7 +2364,7 @@
         document.getElementById("wMonths").value = "0";
         document.getElementById("wDays").value = "0";
         document.getElementById("walkinForm").classList.add("hidden");
-        await updateWaitingTotal();
+        await syncQueueBoard();
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2236,7 +2382,8 @@
       const ageYears = Math.max(0, Number(document.getElementById("editYears").value) || 0);
       const ageMonths = Math.max(0, Number(document.getElementById("editMonths").value) || 0);
       const ageDays = Math.max(0, Number(document.getElementById("editDays").value) || 0);
-      const phone = document.getElementById("editPhone").value.trim() || "No Phone";
+      const rawPhone = document.getElementById("editPhone").value.trim();
+      const phone = /^01[3-9]\d{8}$/.test(rawPhone) ? rawPhone : "-";
       const isNewborn = isNewbornAge(ageYears, ageMonths, ageDays);
 
       try {
@@ -2251,7 +2398,7 @@
           phone
         });
         document.getElementById("editModal").classList.add("hidden");
-        await updateWaitingTotal();
+        await syncQueueBoard();
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2273,14 +2420,14 @@
       try {
         if (op === "pay") {
           await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { payment: "paid" });
-          await updateWaitingTotal();
+          await syncQueueBoard();
         } else if (op === "edit") {
           document.getElementById("editBookingId").value = id;
           document.getElementById("editName").value = item.name;
           document.getElementById("editYears").value = item.ageYears || 0;
           document.getElementById("editMonths").value = item.ageMonths || 0;
           document.getElementById("editDays").value = item.ageDays || 0;
-          document.getElementById("editPhone").value = item.phone || "";
+          document.getElementById("editPhone").value = /^01[3-9]\d{8}$/.test(item.phone || "") ? item.phone : "";
           document.getElementById("editModal").classList.remove("hidden");
         } else if (op === "del") {
           const ok = confirm(lang === "bn" ? `#${item.serial} (${item.name}) মুছে ফেলবেন?` : `Remove #${item.serial} (${item.name})?`);
@@ -2297,15 +2444,15 @@
             cleanups.push(remove(ref(db, `chamber2/locks/${TODAY}/devices/${item.deviceFp}`)));
           }
           if (cleanups.length > 0) await Promise.all(cleanups);
-          await updateWaitingTotal();
+          await syncQueueBoard();
         } else if (op === "call") {
           await callSpecificPatient(id);
         } else if (op === "absent") {
           await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "absent" });
-          await updateWaitingTotal();
+          await syncQueueBoard();
         } else if (op === "requeue") {
           await update(ref(db, `chamber2/bookings/${TODAY}/${id}`), { status: "waiting" });
-          await updateWaitingTotal();
+          await syncQueueBoard();
         }
       } catch (err) {
         alert(formatErrorText(err));
@@ -2327,14 +2474,23 @@
       }
     });
 
-    document.getElementById("spUndoNextBtn").addEventListener("click", async () => {
+    document.getElementById("docNextPatientBtn").addEventListener("click", async () => {
       initAndResumeAudio();
       if (!navigator.onLine) {
         alert(TEXT[lang].noInternetErr);
         return;
       }
+      const queue = priorityQueue(listSorted());
+      if (queue.length === 0) {
+        try {
+          await completeInsidePatient();
+        } catch (err) {
+          alert(formatErrorText(err));
+        }
+        return;
+      }
       try {
-        await undoLastCall();
+        await callSpecificPatient(queue[0].id);
       } catch (err) {
         alert(formatErrorText(err));
       }
@@ -2353,20 +2509,73 @@
       }
     });
 
+    document.getElementById("docUndoBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      try {
+        await doctorUndoAction();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("docBellBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      try {
+        await emitRingAll();
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
+    document.getElementById("docPrayerBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      if (!navigator.onLine) {
+        alert(TEXT[lang].noInternetErr);
+        return;
+      }
+      try {
+        const nextPrayer = !(liveInfo.prayerBreak === true);
+        await update(ref(db, "chamber2/live"), { prayerBreak: nextPrayer });
+      } catch (err) {
+        alert(formatErrorText(err));
+      }
+    });
+
     function showAdminMsg(txt, isErr = false) {
       const box = document.getElementById("adminMsg");
       box.textContent = txt;
       box.className = `msg-box show ${isErr ? "msg-err" : "msg-ok"}`;
     }
 
+    document.getElementById("adminToggleServerBtn").addEventListener("click", async () => {
+      initAndResumeAudio();
+      try {
+        const nextServerState = !(liveInfo.serverOpen !== false);
+        await update(ref(db, "chamber2/live"), { serverOpen: nextServerState });
+        showAdminMsg(nextServerState
+          ? (lang === "bn" ? "সার্ভার চালু (ON) করা হয়েছে।" : "Server is now ON.")
+          : (lang === "bn" ? "সার্ভার বন্ধ (OFF) করা হয়েছে।" : "Server is now OFF."));
+      } catch (err) {
+        showAdminMsg(formatErrorText(err), true);
+      }
+    });
+
     document.getElementById("adminToggleSerialBtn").addEventListener("click", async () => {
       initAndResumeAudio();
       try {
-        const nextState = !(liveInfo.bookingOpen !== false);
-        await update(ref(db, "chamber2/live"), { bookingOpen: nextState });
-        showAdminMsg(nextState
-          ? (lang === "bn" ? "সিরিয়াল চালু (ON) করা হয়েছে।" : "Serial is now ON.")
-          : (lang === "bn" ? "সিরিয়াল বন্ধ (Locked) করা হয়েছে।" : "Serial is now OFF (Locked)."));
+        const nextBookingState = !(liveInfo.bookingOpen !== false);
+        await update(ref(db, "chamber2/live"), { bookingOpen: nextBookingState });
+        showAdminMsg(nextBookingState
+          ? (lang === "bn" ? "সিরিয়াল বুকিং চালু (ON) করা হয়েছে।" : "Serial booking is now ON.")
+          : (lang === "bn" ? "সিরিয়াল বুকিং বন্ধ (Locked) করা হয়েছে।" : "Serial booking is now OFF (Locked)."));
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
       }
@@ -2379,8 +2588,9 @@
           ? Number(document.getElementById("adminChimeSec").value)
           : 3;
         await update(ref(db, "chamber2/live"), { chimeSeconds: sec });
-        playLoudBellBuzz(sec);
-        showAdminMsg(lang === "bn" ? `সাউন্ড সময় ${sec} সেকেন্ড সেভ হয়েছে।` : `Chime duration saved as ${sec}s.`);
+        showRingingBellIcon(sec);
+        playRingSound(sec);
+        showAdminMsg(lang === "bn" ? `রিং সাউন্ড সময় ${sec} সেকেন্ড সেভ হয়েছে।` : `Ring duration saved as ${sec}s.`);
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
       }
@@ -2397,55 +2607,9 @@
       }
     });
 
-    document.getElementById("delTodayBtn").addEventListener("click", async () => {
-      initAndResumeAudio();
-      const ok = confirm(lang === "bn" ? `আজকের (${TODAY}) সব বুকিং ও লক মুছে ফেলবেন?` : `Delete all bookings and locks for ${TODAY}?`);
-      if (!ok) return;
-      try {
-        await Promise.all([
-          remove(ref(db, `chamber2/bookings/${TODAY}`)),
-          remove(ref(db, `chamber2/locks/${TODAY}`)),
-          remove(ref(db, `chamber2/counters/${TODAY}`)),
-          remove(ref(db, `chamber2/ticketLookup/${TODAY}`)),
-          update(ref(db, "chamber2/live"), {
-            currentSerial: 0,
-            prioritySerial: 0,
-            waitingCount: 0,
-            prevCallingId: "",
-            prevSerial: 0,
-            prevPrioritySerial: 0
-          })
-        ]);
-        unlockDeviceBookingUI();
-        showAdminMsg(lang === "bn" ? "আজকের সব ডাটা মুছে ফেলা হয়েছে।" : "Today's data deleted.");
-      } catch (err) {
-        showAdminMsg(formatErrorText(err), true);
-      }
-    });
-
-    document.getElementById("delByDateBtn").addEventListener("click", async () => {
-      initAndResumeAudio();
-      const targetDate = document.getElementById("adminDateInput").value;
-      if (!targetDate) return;
-      const ok = confirm(lang === "bn" ? `${targetDate} তারিখের সব ডাটা মুছে ফেলবেন?` : `Delete all data for ${targetDate}?`);
-      if (!ok) return;
-      try {
-        await Promise.all([
-          remove(ref(db, `chamber2/bookings/${targetDate}`)),
-          remove(ref(db, `chamber2/locks/${targetDate}`)),
-          remove(ref(db, `chamber2/counters/${targetDate}`)),
-          remove(ref(db, `chamber2/ticketLookup/${targetDate}`))
-        ]);
-        if (targetDate === TODAY) unlockDeviceBookingUI();
-        showAdminMsg(lang === "bn" ? `${targetDate} তারিখের ডাটা মুছে ফেলা হয়েছে।` : `Data for ${targetDate} deleted.`);
-      } catch (err) {
-        showAdminMsg(formatErrorText(err), true);
-      }
-    });
-
     document.getElementById("delAllBtn").addEventListener("click", async () => {
       initAndResumeAudio();
-      const ok = confirm(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা স্থায়ীভাবে মুছে ফেলবেন?" : "Permanently delete ALL server data?");
+      const ok = confirm(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা মুছে ফেলবেন?" : "Delete ALL server data?");
       if (!ok) return;
       try {
         await remove(ref(db, "chamber2"));
@@ -2454,12 +2618,19 @@
           prioritySerial: 0,
           waitingCount: 0,
           bookingOpen: true,
+          serverOpen: true,
+          prayerBreak: false,
           notice: "",
           bellSeq: 0,
-          chimeSeconds: 3
+          chimeSeconds: 3,
+          undoType: "",
+          undoPrevId: "",
+          undoNewId: "",
+          undoPrevSerial: 0,
+          undoPrevPriority: 0
         });
         unlockDeviceBookingUI();
-        showAdminMsg(lang === "bn" ? "সম্পূর্ণ সার্ভার ডাটা মুছে ফেলা হয়েছে।" : "All server data deleted.");
+        showAdminMsg(lang === "bn" ? "সার্ভার ডাটা মুছে ফেলা হয়েছে।" : "Server data deleted.");
       } catch (err) {
         showAdminMsg(formatErrorText(err), true);
       }
